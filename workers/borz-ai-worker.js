@@ -42,14 +42,21 @@ function getProjectPath(text) {
   if (/github|repo|repository|project|مشروع|الكود|code source/i.test(text)) {
     return "README.md";
   }
+  if (/github|repo|repository|project|مشروع|الكود|code source|all projects/i.test(text)) return "ALL_PROJECTS";
   return null;
 }
 
 async function getProjectSource(path) {
-  const url = `https://raw.githubusercontent.com/${GITHUB_OWNER}/${GITHUB_REPO}/main/${path}`;
-  const response = await fetch(url, { headers: { "Accept": "text/plain" } });
-  if (!response.ok) return "";
-  return (await response.text()).slice(0, 14000);
+  const paths = path === "ALL_PROJECTS"
+    ? ["projects/borz-dev-desk/index.html", "projects/sql-practice-lab/index.html", "projects/borz-secure-check/index.html"]
+    : [path];
+  const parts = await Promise.all(paths.map(async item => {
+    const url = `https://raw.githubusercontent.com/${GITHUB_OWNER}/${GITHUB_REPO}/main/${item}`;
+    const response = await fetch(url, { headers: { "Accept": "text/plain" } });
+    if (!response.ok) return "";
+    return "\\n--- FILE: " + item + " ---\\n" + (await response.text()).slice(0, 8500);
+  }));
+  return parts.filter(Boolean).join("\\n").slice(0, 22000);
 }
 
 function getGroundingLinks(data) {
@@ -136,6 +143,9 @@ export default {
 
       const data = await response.json();
       if (!response.ok) {
+        if (useSearch) {
+          return json({ error: "Live web search is unavailable for this Gemini API key or plan. Normal chat can still work; web grounding may require API billing to be enabled." }, 502, cors);
+        }
         return json({ error: "The AI service is temporarily unavailable. Please try again shortly." }, 502, cors);
       }
       const answer = data.candidates?.[0]?.content?.parts?.map(p => p.text || "").join("").trim();
