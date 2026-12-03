@@ -1,0 +1,13 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "borz-ai",
+  "main": "workers/borz-ai-worker.js",
+  "compatibility_date": "2026-12-03",
+  "d1_databases": [
+    {
+      "binding": "BORZ_CONTACTS",
+      "database_name": "borz-ai-contacts",
+      "database_id": "4c115edf-10f3-402a-a39d-2754300f8926"
+    }
+  ]
+}

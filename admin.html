@@ -1,0 +1,481 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>BORZ ADMIN — Control Center</title>
+
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #080b12;
+      --panel: #101725;
+      --border: #26344a;
+      --text: #e8f0ff;
+      --muted: #91a1b8;
+      --cyan: #00e5ff;
+      --green: #38e59b;
+      --red: #ff647c;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 30px 16px;
+      background:
+        radial-gradient(ellipse at top, #10233a 0%, transparent 55%),
+        var(--bg);
+      color: var(--text);
+      font-family: Arial, sans-serif;
+    }
+
+    button, input, select { font: inherit; }
+
+    .container {
+      width: min(1050px, 100%);
+      margin: auto;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 30px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-size: 25px;
+      font-weight: 900;
+      letter-spacing: 3px;
+    }
+
+    .brand span { color: var(--cyan); }
+
+    .online {
+      color: var(--green);
+      font-size: 12px;
+      letter-spacing: 2px;
+    }
+
+    .panel {
+      background: rgba(16, 23, 37, .94);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 15px 60px #0007;
+    }
+
+    h1 { font-size: 23px; margin: 0 0 8px; }
+
+    .muted { color: var(--muted); }
+
+    .login {
+      max-width: 440px;
+      margin: 70px auto;
+    }
+
+    input {
+      width: 100%;
+      padding: 14px;
+      margin: 18px 0 12px;
+      color: white;
+      background: #080e19;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      outline: none;
+    }
+
+    input:focus { border-color: var(--cyan); }
+
+    button {
+      cursor: pointer;
+      border: 1px solid var(--cyan);
+      border-radius: 8px;
+      padding: 11px 17px;
+      background: #063443;
+      color: var(--cyan);
+      font-weight: bold;
+      transition: .2s;
+    }
+
+    button:hover {
+      background: #07516a;
+    }
+
+    button:disabled {
+      opacity: .5;
+      cursor: wait;
+    }
+
+    .danger {
+      border-color: #743545;
+      color: var(--red);
+      background: #30131d;
+    }
+
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin: 20px 0;
+    }
+
+    .stat {
+      background: #0b1320;
+      border: 1px solid var(--border);
+      padding: 18px;
+      border-radius: 12px;
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 27px;
+      margin-top: 8px;
+      color: var(--cyan);
+    }
+
+    .request {
+      background: #0b1320;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 13px;
+    }
+
+    .request-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .request h3 {
+      margin: 0 0 7px;
+      font-size: 17px;
+    }
+
+    .email {
+      color: var(--cyan);
+      overflow-wrap: anywhere;
+    }
+
+    .message {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      line-height: 1.6;
+      margin: 18px 0;
+      color: #d4deed;
+    }
+
+    .meta {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .status {
+      padding: 5px 10px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: bold;
+      background: #392b12;
+      color: #ffc96b;
+    }
+
+    .status.read {
+      background: #10352c;
+      color: var(--green);
+    }
+
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    select {
+      padding: 10px;
+      background: #101b2b;
+      color: white;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+
+    #notice {
+      margin: 15px 0;
+      color: var(--cyan);
+      white-space: pre-wrap;
+    }
+
+    .hidden { display: none !important; }
+
+    @media(max-width: 600px) {
+      .stats { grid-template-columns: 1fr; }
+      .panel { padding: 17px; }
+      header { align-items: flex-start; }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="container">
+
+    <header>
+      <div class="brand">BORZ <span>ADMIN</span></div>
+      <div class="online">● CONTROL CENTER</div>
+    </header>
+
+    <section id="loginPanel" class="panel login">
+      <h1>Administrator Login</h1>
+      <p class="muted">Secure access to BORZ contact requests.</p>
+
+      <form id="loginForm">
+        <input
+          id="tokenInput"
+          type="password"
+          placeholder="Enter your admin token"
+          autocomplete="off"
+          required
+        >
+        <button id="loginButton" type="submit">
+          ACCESS DASHBOARD →
+        </button>
+      </form>
+
+      <div id="loginNotice" role="status"></div>
+    </section>
+
+    <section id="dashboard" class="hidden">
+      <div class="toolbar">
+        <div>
+          <h1>Contact Requests</h1>
+          <p class="muted">Manage messages sent through your portfolio.</p>
+        </div>
+
+        <div class="actions">
+          <button id="refreshButton">↻ Refresh</button>
+          <button id="logoutButton" class="danger">Logout</button>
+        </div>
+      </div>
+
+      <div class="stats">
+        <div class="stat">
+          <span class="muted">TOTAL MESSAGES</span>
+          <strong id="totalCount">0</strong>
+        </div>
+
+        <div class="stat">
+          <span class="muted">NEW MESSAGES</span>
+          <strong id="newCount">0</strong>
+        </div>
+
+        <div class="stat">
+          <span class="muted">READ MESSAGES</span>
+          <strong id="readCount">0</strong>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div id="notice" role="status">Loading...</div>
+        <div id="requests"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    const API_URL = "https://borz-ai.aminoxaminox444.workers.dev";
+
+    let adminToken = "";
+
+    const $ = id => document.getElementById(id);
+
+    async function api(action, extra = {}) {
+      const response = await fetch(API_URL, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer " + adminToken
+        },
+        body: JSON.stringify({ action, ...extra })
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.error || "Request failed.");
+      }
+
+      return data;
+    }
+
+    function showNotice(message) {
+      $("notice").textContent = message;
+    }
+
+    function createElement(tag, className, content) {
+      const element = document.createElement(tag);
+      if (className) element.className = className;
+      if (content !== undefined) element.textContent = content;
+      return element;
+    }
+
+    async function loadRequests() {
+      showNotice("Loading messages...");
+      $("refreshButton").disabled = true;
+
+      try {
+        const data = await api("admin_list");
+        const requests = data.requests || [];
+
+        $("totalCount").textContent = requests.length;
+        $("newCount").textContent =
+          requests.filter(r => r.status === "new").length;
+        $("readCount").textContent =
+          requests.filter(r => r.status === "read").length;
+
+        const container = $("requests");
+        container.replaceChildren();
+
+        if (!requests.length) {
+          showNotice("No contact requests found.");
+          return;
+        }
+
+        for (const request of requests) {
+          const card = createElement("article", "request");
+
+          const top = createElement("div", "request-top");
+          const details = document.createElement("div");
+
+          details.append(
+            createElement("h3", "", request.name || "Unknown"),
+            createElement("div", "email", request.email || ""),
+            createElement("div", "meta",
+              "Date: " + (request.created_at || "Unknown"))
+          );
+
+          const badge = createElement(
+            "span",
+            "status " + (request.status === "read" ? "read" : ""),
+            request.status === "read" ? "READ" : "NEW"
+          );
+
+          top.append(details, badge);
+
+          const message = createElement(
+            "div",
+            "message",
+            request.message || ""
+          );
+
+          const actions = createElement("div", "actions");
+
+          const select = document.createElement("select");
+          select.setAttribute("aria-label", "Message status");
+
+          for (const value of ["new", "read"]) {
+            const option = document.createElement("option");
+            option.value = value;
+            option.textContent = value.toUpperCase();
+            option.selected = request.status === value;
+            select.append(option);
+          }
+
+          const updateButton = createElement(
+            "button",
+            "",
+            "Save status"
+          );
+
+          updateButton.addEventListener("click", async () => {
+            updateButton.disabled = true;
+
+            try {
+              await api("admin_update", {
+                id: request.id,
+                status: select.value
+              });
+
+              await loadRequests();
+            } catch (error) {
+              showNotice(error.message);
+              updateButton.disabled = false;
+            }
+          });
+
+          actions.append(select, updateButton);
+          card.append(top, message, actions);
+          container.append(card);
+        }
+
+        showNotice("Loaded " + requests.length + " message(s).");
+
+      } catch (error) {
+        showNotice(error.message);
+
+        if (error.message.includes("Unauthorized")) {
+          logout();
+        }
+      } finally {
+        $("refreshButton").disabled = false;
+      }
+    }
+
+    function logout() {
+      adminToken = "";
+      $("tokenInput").value = "";
+      $("dashboard").classList.add("hidden");
+      $("loginPanel").classList.remove("hidden");
+      $("loginNotice").textContent = "";
+    }
+
+    $("loginForm").addEventListener("submit", async event => {
+      event.preventDefault();
+
+      const token = $("tokenInput").value.trim();
+      if (!token) return;
+
+      $("loginButton").disabled = true;
+      $("loginNotice").textContent = "Verifying access...";
+
+      adminToken = token;
+
+      try {
+        await api("admin_list");
+
+        $("loginPanel").classList.add("hidden");
+        $("dashboard").classList.remove("hidden");
+        $("loginNotice").textContent = "";
+
+        await loadRequests();
+
+      } catch (error) {
+        adminToken = "";
+        $("loginNotice").textContent =
+          "Access denied: " + error.message;
+      } finally {
+        $("loginButton").disabled = false;
+      }
+    });
+
+    $("refreshButton").addEventListener("click", loadRequests);
+    $("logoutButton").addEventListener("click", logout);
+  </script>
+</body>
+</html>
