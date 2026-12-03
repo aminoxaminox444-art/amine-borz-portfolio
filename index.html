@@ -1,586 +1,194 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Amine Borz - Développement Digital Student and Junior Web Developer Portfolio">
-    <title>Amine Borz | Developer Portfolio</title>
-    <link rel="icon" type="image/png" href="images/favicon.png">
-
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            scroll-behavior: smooth;
-        }
-
-        :root {
-            --bg: #080d18;
-            --card: #111a2b;
-            --blue: #58a6ff;
-            --cyan: #38d9ff;
-            --white: #ffffff;
-            --gray: #a5b1c2;
-            --border: rgba(255,255,255,0.09);
-        }
-
-        body {
-            background: var(--bg);
-            color: var(--white);
-            font-family: Arial, sans-serif;
-            line-height: 1.7;
-            overflow-x: hidden;
-        }
-
-        a {
-            text-decoration: none;
-        }
-
-        header {
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 20px 9%;
-            background: rgba(8,13,24,0.92);
-            backdrop-filter: blur(15px);
-            border-bottom: 1px solid var(--border);
-        }
-
-        .logo {
-            font-size: 27px;
-            font-weight: bold;
-            color: var(--blue);
-            letter-spacing: 2px;
-        }
-
-        nav {
-            display: flex;
-            gap: 28px;
-        }
-
-        nav a {
-            color: var(--gray);
-            font-size: 14px;
-            transition: 0.3s;
-        }
-
-        nav a:hover {
-            color: var(--cyan);
-        }
-
-        .hero {
-            min-height: 90vh;
-            padding: 80px 9%;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 50px;
-            background:
-                radial-gradient(circle at 80% 45%, rgba(30,100,200,0.25), transparent 40%),
-                #080d18;
-        }
-
-        .hero-content {
-            max-width: 650px;
-            animation: fadeUp 1s ease;
-        }
-
-        .welcome {
-            color: var(--cyan);
-            letter-spacing: 4px;
-            font-size: 13px;
-            font-weight: bold;
-            margin-bottom: 20px;
-        }
-
-        .hero h1 {
-            font-size: clamp(38px, 5vw, 65px);
-            line-height: 1.2;
-            margin-bottom: 20px;
-        }
-
-        .hero h1 span {
-            color: var(--blue);
-        }
-
-        .hero-description {
-            color: var(--gray);
-            font-size: 18px;
-        }
-
-        .hero-description strong {
-            color: var(--white);
-        }
-
-        .hero-buttons {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 15px;
-            margin-top: 32px;
-        }
-
-        .button {
-            display: inline-block;
-            padding: 13px 25px;
-            border-radius: 8px;
-            font-weight: bold;
-            transition: 0.3s;
-        }
-
-        .primary {
-            background: var(--blue);
-            color: #08111f;
-        }
-
-        .secondary {
-            border: 1px solid var(--blue);
-            color: var(--blue);
-        }
-
-        .button:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 8px 25px rgba(88,166,255,0.2);
-        }
-
-        .profile-container {
-            width: 320px;
-            height: 320px;
-            flex-shrink: 0;
-            border-radius: 50%;
-            padding: 7px;
-            background: linear-gradient(135deg, #58a6ff, #0d47a1, #38d9ff);
-            box-shadow:
-                0 0 30px rgba(56,166,255,0.35),
-                0 0 80px rgba(56,166,255,0.15);
-            animation: float 4s ease-in-out infinite;
-        }
-
-        .profile-container img {
-            width: 100%;
-            height: 100%;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 5px solid #080d18;
-            background: #0b1425;
-        }
-
-        section {
-            padding: 90px 9%;
-            text-align: center;
-        }
-
-        .section-title {
-            font-size: 36px;
-            margin-bottom: 12px;
-        }
-
-        .section-title span {
-            color: var(--blue);
-        }
-
-        .section-subtitle {
-            color: var(--gray);
-            margin-bottom: 45px;
-        }
-
-        .about-text {
-            max-width: 800px;
-            margin: auto;
-            padding: 30px;
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: 15px;
-            color: var(--gray);
-            font-size: 17px;
-        }
-
-        .about-text strong {
-            color: var(--blue);
-        }
-
-        .skills-container {
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 18px;
-        }
-
-        .skill {
-            min-width: 120px;
-            padding: 20px;
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            color: var(--blue);
-            font-weight: bold;
-            transition: 0.3s;
-        }
-
-        .skill:hover {
-            transform: translateY(-7px);
-            border-color: var(--blue);
-            box-shadow: 0 8px 25px rgba(88,166,255,0.1);
-        }
-
-        .projects-container {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 22px;
-        }
-
-        .project-card {
-            text-align: left;
-            background: var(--card);
-            border: 1px solid var(--border);
-            padding: 30px;
-            border-radius: 15px;
-            transition: 0.3s;
-        }
-
-        .project-card:hover {
-            transform: translateY(-8px);
-            border-color: var(--blue);
-        }
-
-        .project-icon {
-            font-size: 32px;
-            margin-bottom: 15px;
-        }
-
-        .project-card h3 {
-            color: var(--blue);
-            margin-bottom: 12px;
-        }
-
-        .project-card p {
-            color: var(--gray);
-            font-size: 14px;
-            margin-bottom: 20px;
-        }
-
-        .project-card span {
-            color: var(--cyan);
-            font-size: 13px;
-        }
-
-        .contact-box {
-            max-width: 650px;
-            margin: auto;
-            padding: 45px 25px;
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: 18px;
-        }
-
-        .contact-box p {
-            color: var(--gray);
-            margin-bottom: 25px;
-        }
-
-        footer {
-            text-align: center;
-            padding: 30px 15px;
-            border-top: 1px solid var(--border);
-            color: var(--gray);
-            font-size: 14px;
-        }
-
-        footer span {
-            color: var(--blue);
-        }
-
-        @keyframes fadeUp {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        @keyframes float {
-            0%, 100% {
-                transform: translateY(0);
-            }
-            50% {
-                transform: translateY(-15px);
-            }
-        }
-
-        @media (max-width: 900px) {
-            .hero {
-                flex-direction: column-reverse;
-                text-align: center;
-                padding-top: 65px;
-            }
-
-            .hero-buttons {
-                justify-content: center;
-            }
-
-            .profile-container {
-                width: 250px;
-                height: 250px;
-            }
-
-            .projects-container {
-                grid-template-columns: repeat(2, 1fr);
-            }
-        }
-
-        @media (max-width: 600px) {
-            header {
-                flex-direction: column;
-                gap: 15px;
-                padding: 17px;
-            }
-
-            nav {
-                gap: 15px;
-                flex-wrap: wrap;
-                justify-content: center;
-            }
-
-            nav a {
-                font-size: 12px;
-            }
-
-            .hero {
-                min-height: auto;
-                padding: 65px 20px;
-            }
-
-            .profile-container {
-                width: 210px;
-                height: 210px;
-            }
-
-            section {
-                padding: 65px 20px;
-            }
-
-            .section-title {
-                font-size: 29px;
-            }
-
-            .projects-container {
-                grid-template-columns: 1fr;
-            }
-
-            .about-text {
-                padding: 22px;
-            }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Amine Borz — Développement Digital student exploring web development, programming and technology.">
+  <meta name="theme-color" content="#070a12">
+  <title>BORZ — Amine Borz | Developer Portfolio</title>
+  <link rel="icon" type="image/png" href="images/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg:#070a12; --panel:#0d1321; --panel2:#101a2b; --cyan:#54e6ff;
+      --blue:#648cff; --text:#edf4ff; --muted:#91a0b8; --line:rgba(151,181,226,.15);
+      --glow:0 0 45px rgba(84,230,255,.13);
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth;scroll-padding-top:90px}
+    body{font-family:"Space Grotesk",sans-serif;background:var(--bg);color:var(--text);line-height:1.65;overflow-x:hidden}
+    body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:
+      radial-gradient(ellipse at 80% 10%,rgba(55,104,210,.16),transparent 38%),
+      radial-gradient(ellipse at 5% 55%,rgba(0,209,230,.08),transparent 34%),
+      linear-gradient(rgba(255,255,255,.018) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(255,255,255,.018) 1px,transparent 1px);background-size:auto,auto,48px 48px,48px 48px}
+    a{color:inherit;text-decoration:none}
+    .wrap{width:min(1120px,calc(100% - 44px));margin:auto}
+    .mono,.eyebrow,.nav-status,.tag,.project-index{font-family:"DM Mono",monospace}
+    .topbar{position:sticky;top:0;z-index:20;background:rgba(7,10,18,.82);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+    .nav{height:76px;display:flex;align-items:center;justify-content:space-between}
+    .brand{font-size:25px;font-weight:700;letter-spacing:.16em}.brand span{color:var(--cyan)}
+    .navlinks{display:flex;align-items:center;gap:30px;color:var(--muted);font-size:13px}
+    .navlinks a:hover{color:var(--cyan)}
+    .nav-status{font-size:11px;color:var(--cyan);border:1px solid rgba(84,230,255,.24);padding:8px 12px;border-radius:30px}
+    .hero{min-height:690px;display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:60px;padding-top:70px;padding-bottom:80px}
+    .eyebrow{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--cyan);display:flex;align-items:center;gap:12px}
+    .eyebrow:before{content:"";width:28px;height:1px;background:var(--cyan)}
+    h1{font-size:clamp(52px,8vw,92px);line-height:.98;letter-spacing:-.065em;margin:25px 0}
+    h1 .name{display:block;color:transparent;-webkit-text-stroke:1px rgba(237,244,255,.8);text-shadow:0 0 32px rgba(84,230,255,.08)}
+    h1 .accent{color:var(--cyan);text-shadow:0 0 35px rgba(84,230,255,.25)}
+    .intro{font-size:17px;color:var(--muted);max-width:560px}
+    .intro strong{color:var(--text);font-weight:600}
+    .actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px}
+    .btn{display:inline-flex;align-items:center;gap:10px;padding:13px 19px;border-radius:8px;font-size:13px;font-weight:700;transition:.25s;border:1px solid var(--line)}
+    .btn.primary{background:var(--cyan);color:#061018;border-color:var(--cyan);box-shadow:0 8px 30px rgba(84,230,255,.15)}
+    .btn.secondary{color:var(--text);background:rgba(255,255,255,.025)}
+    .btn:hover{transform:translateY(-3px);box-shadow:var(--glow)}
+    .hero-visual{position:relative;display:grid;place-items:center;min-height:410px}
+    .orbit{position:absolute;width:min(390px,90vw);aspect-ratio:1;border:1px solid rgba(84,230,255,.2);border-radius:50%;transform:rotate(-22deg);box-shadow:inset 0 0 50px rgba(84,230,255,.035),0 0 50px rgba(84,230,255,.04)}
+    .orbit:before,.orbit:after{content:"";position:absolute;border:1px solid rgba(100,140,255,.2);border-radius:50%;inset:22px;transform:rotate(48deg) scaleX(.72)}
+    .orbit:after{inset:48px;transform:rotate(-55deg) scaleX(.68);border-color:rgba(84,230,255,.17)}
+    .portrait-frame{position:relative;width:260px;aspect-ratio:1;border-radius:28px;padding:7px;background:linear-gradient(145deg,var(--cyan),#3156b8 48%,#17213a);transform:rotate(4deg);box-shadow:0 25px 90px rgba(0,0,0,.55),0 0 45px rgba(84,230,255,.16)}
+    .portrait-frame:before{content:"";position:absolute;inset:2px;border-radius:23px;border:1px solid rgba(255,255,255,.4);pointer-events:none}
+    .portrait-frame img{width:100%;height:100%;object-fit:cover;border-radius:22px;background:#101827}
+    .float-label{position:absolute;right:-12px;bottom:32px;background:#0d1728;border:1px solid var(--line);padding:12px 16px;border-radius:9px;font:11px "DM Mono",monospace;color:var(--cyan);box-shadow:0 15px 35px rgba(0,0,0,.35)}
+    .section{padding:95px 0;border-top:1px solid var(--line)}
+    .section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:38px}
+    .section-kicker{color:var(--cyan);font:11px "DM Mono",monospace;letter-spacing:.2em;text-transform:uppercase}
+    h2{font-size:clamp(32px,5vw,48px);letter-spacing:-.045em;margin-top:8px}
+    .section-note{color:var(--muted);font-size:13px;max-width:340px}
+    .about-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:22px}
+    .panel{background:linear-gradient(145deg,rgba(16,26,43,.92),rgba(10,15,26,.92));border:1px solid var(--line);border-radius:15px;padding:28px;box-shadow:0 20px 60px rgba(0,0,0,.15)}
+    .about-copy{font-size:16px;color:var(--muted)}.about-copy strong{color:var(--text)}
+    .terminal{font:12px/2 "DM Mono",monospace;color:var(--muted)}
+    .terminal .prompt{color:var(--cyan)}.terminal b{color:var(--text);font-weight:500}
+    .skills{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
+    .skill{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:19px 17px;transition:.25s}
+    .skill:hover{border-color:rgba(84,230,255,.5);transform:translateY(-4px);box-shadow:var(--glow)}
+    .skill small{display:block;color:var(--cyan);font:10px "DM Mono",monospace;margin-bottom:9px}
+    .skill strong{font-size:15px}
+    .projects{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .project{position:relative;min-height:245px;display:flex;flex-direction:column;overflow:hidden;transition:.25s}
+    .project:hover{transform:translateY(-5px);border-color:rgba(84,230,255,.45);box-shadow:var(--glow)}
+    .project-index{color:var(--cyan);font-size:11px}
+    .project h3{font-size:21px;margin:25px 0 10px}
+    .project p{color:var(--muted);font-size:13px;flex:1}
+    .project .tag{display:inline-block;color:#b8c9e2;font-size:10px;border:1px solid var(--line);border-radius:5px;padding:5px 8px;margin:18px 5px 0 0}
+    .project-link{color:var(--cyan);font-size:12px;margin-top:20px}
+    .contact-panel{display:flex;align-items:center;justify-content:space-between;gap:25px;background:linear-gradient(110deg,rgba(17,40,61,.95),rgba(13,19,33,.95));border:1px solid rgba(84,230,255,.22);border-radius:16px;padding:38px}
+    .contact-panel p{color:var(--muted);font-size:14px;margin-top:8px}
+    footer{padding:28px 0;color:var(--muted);font:11px "DM Mono",monospace}
+    .footer-inner{display:flex;justify-content:space-between;gap:15px}
+    @media(max-width:850px){.hero{grid-template-columns:1fr;gap:25px;text-align:center;padding-top:75px}.hero .eyebrow{justify-content:center}.intro{margin:auto}.actions{justify-content:center}.hero-visual{min-height:380px}.about-grid{grid-template-columns:1fr}.projects{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:600px){.wrap{width:min(100% - 30px,1120px)}.nav{height:auto;min-height:70px;flex-wrap:wrap;padding:14px 0;gap:12px}.navlinks{order:3;width:100%;justify-content:space-between;gap:10px;font-size:11px}.nav-status{font-size:9px}.hero{min-height:auto;padding:75px 0 65px}h1{font-size:58px}.hero-visual{min-height:310px}.orbit{width:290px}.portrait-frame{width:205px}.float-label{right:0;bottom:20px}.section{padding:70px 0}.section-head{display:block}.section-note{margin-top:12px}.skills{grid-template-columns:repeat(2,1fr)}.projects{grid-template-columns:1fr}.project{min-height:210px}.contact-panel{display:block;padding:27px}.contact-panel .btn{margin-top:22px}.footer-inner{display:block}.footer-inner span{display:block;margin-top:7px}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+  </style>
 </head>
-
 <body>
+  <header class="topbar">
+    <nav class="nav wrap" aria-label="Main navigation">
+      <a class="brand" href="#home">BORZ<span>.</span></a>
+      <div class="navlinks">
+        <a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#contact">Contact</a>
+      </div>
+      <span class="nav-status">● AVAILABLE TO CONNECT</span>
+    </nav>
+  </header>
 
-    <header>
-        <div class="logo">BORZ.</div>
-
-        <nav>
-            <a href="#home">Home</a>
-            <a href="#about">About</a>
-            <a href="#skills">Skills</a>
-            <a href="#projects">Projects</a>
-            <a href="#contact">Contact</a>
-        </nav>
-    </header>
-
-    <div class="hero" id="home">
-
-        <div class="hero-content">
-            <div class="welcome">WELCOME TO MY PORTFOLIO</div>
-
-            <h1>
-                Hi, I'm <span>Amine Borz</span> 👋
-            </h1>
-
-            <p class="hero-description">
-                <strong>Développement Digital Student</strong>
-                <br>
-                Junior Web Developer
-                <br>
-                Learning. Building. Improving.
-            </p>
-
-            <div class="hero-buttons">
-                <a href="#projects" class="button primary">
-                    Explore My Work
-                </a>
-
-                <a href="#contact" class="button secondary">
-                    Contact Me
-                </a>
-            </div>
+  <main>
+    <section class="hero wrap" id="home">
+      <div>
+        <div class="eyebrow">Digital builder · Morocco</div>
+        <h1><span class="name">AMINE</span><span class="accent">BORZ.</span></h1>
+        <p class="intro"><strong>Développement Digital student</strong> exploring web development, programming and database technologies. I enjoy turning what I learn into practical projects.</p>
+        <div class="actions">
+          <a class="btn primary" href="#projects">Explore projects ↗</a>
+          <a class="btn secondary" href="https://github.com/aminoxaminox444-art" target="_blank" rel="noopener noreferrer">GitHub profile ↗</a>
         </div>
-
-        <div class="profile-container">
-            <img src="images/profile.jpeg" alt="Amine Borz">
-        </div>
-
-    </div>
-
-    <section id="about">
-
-        <h2 class="section-title">
-            About <span>Me</span>
-        </h2>
-
-        <p class="section-subtitle">
-            Get to know me
-        </p>
-
-        <div class="about-text">
-            <p>
-                Hello! My name is <strong>Amine Borz</strong>.
-                I'm a Développement Digital student from Morocco,
-                passionate about programming and technology.
-
-                <br><br>
-
-                I'm currently learning Web Development,
-                Python, PHP and SQL.
-
-                <br><br>
-
-                My goal is to become a professional developer
-                and build useful digital projects.
-            </p>
-        </div>
-
+      </div>
+      <div class="hero-visual" aria-label="Profile portrait">
+        <div class="orbit"></div>
+        <div class="portrait-frame"><img src="images/profile.jpeg" alt="Amine Borz profile portrait"></div>
+        <div class="float-label">BORZ / DEVELOPER MODE</div>
+      </div>
     </section>
 
-    <section id="skills">
-
-        <h2 class="section-title">
-            My <span>Skills</span>
-        </h2>
-
-        <p class="section-subtitle">
-            Technologies I'm currently learning
-        </p>
-
-        <div class="skills-container">
-
-            <div class="skill">HTML</div>
-            <div class="skill">CSS</div>
-            <div class="skill">Python</div>
-            <div class="skill">PHP</div>
-            <div class="skill">SQL</div>
-            <div class="skill">Git</div>
-            <div class="skill">GitHub</div>
-            <div class="skill">Bootstrap</div>
-
+    <section class="section" id="about">
+      <div class="wrap">
+        <div class="section-head"><div><div class="section-kicker">01 / About</div><h2>Behind the code.</h2></div><p class="section-note">Curiosity first. Consistent practice. Real progress.</p></div>
+        <div class="about-grid">
+          <div class="panel about-copy">
+            <p>Hi, I'm <strong>Amine Borz</strong>, a student in Développement Digital from Morocco. I'm building my foundations in programming and web technologies through coursework and personal projects.</p><br>
+            <p>My current focus is learning how websites work, writing cleaner code, understanding databases, and using Git to manage my work. My goal is to keep improving by building useful things.</p>
+          </div>
+          <div class="panel terminal">
+            <div><span class="prompt">borz@dev:~$</span> whoami</div>
+            <div><b>Amine Borz</b></div>
+            <div><span class="prompt">borz@dev:~$</span> location</div>
+            <div><b>Morocco</b></div>
+            <div><span class="prompt">borz@dev:~$</span> focus</div>
+            <div><b>Web · Programming · Databases</b></div>
+            <div><span class="prompt">borz@dev:~$</span> next_step</div>
+            <div><b>Learn → Build → Improve_</b></div>
+          </div>
         </div>
-
+      </div>
     </section>
 
-    <section id="projects">
-
-        <h2 class="section-title">
-            My <span>Projects</span>
-        </h2>
-
-        <p class="section-subtitle">
-            Some of my learning experiences
-        </p>
-
-        <div class="projects-container">
-
-            <div class="project-card">
-                <div class="project-icon">🌐</div>
-
-                <h3>My First Portfolio</h3>
-
-                <p>
-                    A personal portfolio website created
-                    to present my skills and introduce myself.
-                </p>
-
-                <span>HTML • CSS</span>
-            </div>
-
-            <div class="project-card">
-                <div class="project-icon">💻</div>
-
-                <h3>Git Learning Project</h3>
-
-                <p>
-                    My first experience with Git and GitLab,
-                    learning how to manage code and repositories.
-                </p>
-
-                <span>Git • GitLab</span>
-            </div>
-
-            <div class="project-card">
-                <div class="project-icon">🚀</div>
-
-                <h3>Future Projects</h3>
-
-                <p>
-                    More projects are coming soon.
-                    I'm always learning and improving my skills.
-                </p>
-
-                <span>Coming Soon</span>
-            </div>
-
+    <section class="section" id="skills">
+      <div class="wrap">
+        <div class="section-head"><div><div class="section-kicker">02 / Toolkit</div><h2>Technologies I use.</h2></div><p class="section-note">A growing toolkit, built through practice and learning.</p></div>
+        <div class="skills">
+          <div class="skill"><small>01 / WEB</small><strong>HTML</strong></div>
+          <div class="skill"><small>02 / WEB</small><strong>CSS</strong></div>
+          <div class="skill"><small>03 / LANGUAGE</small><strong>Python</strong></div>
+          <div class="skill"><small>04 / LANGUAGE</small><strong>PHP</strong></div>
+          <div class="skill"><small>05 / DATABASE</small><strong>SQL · MySQL</strong></div>
+          <div class="skill"><small>06 / VERSION CONTROL</small><strong>Git</strong></div>
+          <div class="skill"><small>07 / PLATFORM</small><strong>GitHub</strong></div>
+          <div class="skill"><small>08 / FRAMEWORK</small><strong>Bootstrap</strong></div>
         </div>
-
+      </div>
     </section>
 
-    <section id="contact">
-
-        <h2 class="section-title">
-            Contact <span>Me</span>
-        </h2>
-
-        <p class="section-subtitle">
-            Let's connect
-        </p>
-
-        <div class="contact-box">
-
-            <p>
-                Let's connect and build something together!
-                <br>
-                You can find me on GitHub.
-            </p>
-
-            <a
-                href="https://github.com/aminoxaminox444-art"
-                class="button primary"
-                target="_blank"
-                rel="noopener noreferrer">
-
-                Visit My GitHub
-            </a>
-
+    <section class="section" id="projects">
+      <div class="wrap">
+        <div class="section-head"><div><div class="section-kicker">03 / Selected work</div><h2>Things I've built.</h2></div><p class="section-note">Small steps that turn lessons into experience.</p></div>
+        <div class="projects">
+          <article class="panel project">
+            <span class="project-index">PROJECT_001</span><h3>Personal Portfolio</h3>
+            <p>A personal website to introduce my background, learning journey and projects.</p>
+            <div><span class="tag">HTML</span><span class="tag">CSS</span></div>
+            <a class="project-link" href="https://github.com/aminoxaminox444-art/amine-borz-portfolio" target="_blank" rel="noopener noreferrer">View source ↗</a>
+          </article>
+          <article class="panel project">
+            <span class="project-index">PROJECT_002</span><h3>Car Rental</h3>
+            <p>A starter website project for a car rental concept, built as part of my web development practice.</p>
+            <div><span class="tag">HTML</span><span class="tag">Web</span></div>
+            <a class="project-link" href="https://github.com/aminoxaminox444-art/car-rental" target="_blank" rel="noopener noreferrer">View repository ↗</a>
+          </article>
+          <article class="panel project">
+            <span class="project-index">PROJECT_003</span><h3>Git Practice</h3>
+            <p>A small repository used to practise Git basics and understand version control workflows.</p>
+            <div><span class="tag">Git</span><span class="tag">GitHub</span></div>
+            <a class="project-link" href="https://github.com/aminoxaminox444-art/test-git" target="_blank" rel="noopener noreferrer">View repository ↗</a>
+          </article>
         </div>
-
+      </div>
     </section>
 
-    <footer>
+    <section class="section" id="contact">
+      <div class="wrap">
+        <div class="contact-panel">
+          <div><div class="section-kicker">04 / Contact</div><h2>Let's build something.</h2><p>Want to connect, share ideas or follow my progress? Find me on GitHub.</p></div>
+          <a class="btn primary" href="https://github.com/aminoxaminox444-art" target="_blank" rel="noopener noreferrer">Connect on GitHub ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
 
-        <p>
-            © 2026 <span>Amine Borz</span>. All Rights Reserved.
-        </p>
-
-        <p>
-            ⚡ Code. Learn. Build. Repeat.
-        </p>
-
-    </footer>
-
+  <footer><div class="wrap footer-inner"><div>© 2026 AMINE BORZ</div><span>CODE · LEARN · BUILD · REPEAT</span></div></footer>
 </body>
 </html>
