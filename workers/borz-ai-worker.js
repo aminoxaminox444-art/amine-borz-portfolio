@@ -31,7 +31,7 @@ function json(data, status = 200, headers = {}) {
 }
 
 function isWebSearchRequest(text) {
-  return /\b(latest|today|currently|current|recent|news|price|weather|search the web|search internet|internet search|look up online|find online)\b|بحث فالإنترنت|قلب فالإنترنت|آخر الأخبار|اليوم|دابا شحال/i.test(text);
+  return /\b(latest|today|currently|current|recent|news|price|weather|search|look up|online|internet|web)\b|بحث|قلب|شوف ليا|آخر الأخبار|اليوم|دابا شحال|بغيت معلومات/i.test(text);
 }
 
 function getProjectPath(text) {
@@ -39,10 +39,9 @@ function getProjectPath(text) {
   for (const [key, path] of Object.entries(PROJECT_FILES)) {
     if (lower.includes(key)) return path;
   }
-  if (/github|repo|repository|project|مشروع|الكود|code source/i.test(text)) {
-    return "README.md";
+  if (/github|repo|repository|project|مشروع|الكود|code source|all projects/i.test(text)) {
+    return "ALL_PROJECTS";
   }
-  if (/github|repo|repository|project|مشروع|الكود|code source|all projects/i.test(text)) return "ALL_PROJECTS";
   return null;
 }
 
@@ -51,12 +50,12 @@ async function getProjectSource(path) {
     ? ["projects/borz-dev-desk/index.html", "projects/sql-practice-lab/index.html", "projects/borz-secure-check/index.html"]
     : [path];
   const parts = await Promise.all(paths.map(async item => {
-    const url = `https://raw.githubusercontent.com/${GITHUB_OWNER}/${GITHUB_REPO}/main/${item}`;
+    const url = \`https://raw.githubusercontent.com/\${GITHUB_OWNER}/\${GITHUB_REPO}/main/\${item}\`;
     const response = await fetch(url, { headers: { "Accept": "text/plain" } });
     if (!response.ok) return "";
-    return "\\n--- FILE: " + item + " ---\\n" + (await response.text()).slice(0, 8500);
+    return "\n--- FILE: " + item + " ---\n" + (await response.text()).slice(0, 8500);
   }));
-  return parts.filter(Boolean).join("\\n").slice(0, 22000);
+  return parts.filter(Boolean).join("\n").slice(0, 22000);
 }
 
 function getGroundingLinks(data) {
