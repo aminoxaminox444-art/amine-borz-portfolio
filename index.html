@@ -52,9 +52,9 @@
     .halo{position:absolute;width:min(420px,90vw);aspect-ratio:1;border:1px solid rgba(38,217,194,.24);border-radius:50%;transform:rotate(-22deg);box-shadow:inset 0 0 70px rgba(38,217,194,.045),0 0 70px rgba(38,217,194,.07);z-index:-1}
     .halo:before,.halo:after{content:"";position:absolute;inset:25px;border:1px solid rgba(66,140,255,.3);border-radius:50%;transform:rotate(55deg) scaleX(.72)}
     .halo:after{inset:55px;border-color:rgba(38,217,194,.24);transform:rotate(-42deg) scaleX(.7)}
-    .portrait{width:300px;height:390px;padding:5px;border-radius:24px;background:linear-gradient(145deg,rgba(102,240,220,.8),rgba(66,140,255,.55));transform:none;box-shadow:0 24px 70px rgba(0,0,0,.48),0 0 34px rgba(38,217,194,.12);position:relative;overflow:hidden}
+    .visual{perspective:1100px}.portrait{width:300px;height:390px;padding:5px;border-radius:24px;background:linear-gradient(145deg,rgba(102,240,220,.8),rgba(66,140,255,.55));transform:perspective(1100px) rotateX(0deg) rotateY(0deg) scale(1);transform-style:preserve-3d;will-change:transform;transition:transform .16s ease-out,box-shadow .2s ease;box-shadow:0 24px 70px rgba(0,0,0,.48),0 0 34px rgba(38,217,194,.12);position:relative;overflow:hidden}
     .portrait:after{content:"";position:absolute;inset:5px;border:1px solid rgba(255,255,255,.2);border-radius:20px;pointer-events:none}
-    .portrait img{width:100%;height:100%;display:block;object-fit:cover;object-position:center 28%;border-radius:19px;background:#122432}
+    .portrait img{width:100%;height:100%;display:block;object-fit:cover;object-position:center 28%;border-radius:19px;background:#122432;transform:translateZ(18px) scale(1.035);transition:transform .2s ease;backface-visibility:hidden}.portrait.is-tilting{box-shadow:0 32px 85px rgba(0,0,0,.58),0 0 55px rgba(38,217,194,.28)}
     .float-card{position:absolute;background:rgba(16,14,24,.94);border:1px solid rgba(38,217,194,.28);border-radius:9px;padding:12px 15px;color:#8cf5e4;font:10px var(--mono);box-shadow:0 18px 50px rgba(0,0,0,.45);backdrop-filter:blur(12px)}
     .float-one{right:0;bottom:65px}.float-two{left:0;top:72px;color:#a4d8ff;border-color:rgba(66,140,255,.35)}
     .scroll-cue{position:absolute;bottom:28px;left:0;color:#777082;font:9px var(--mono);letter-spacing:.18em}
@@ -254,6 +254,26 @@
       menuButton.textContent = 'MENU';
     }));
     document.getElementById('year').textContent = new Date().getFullYear();
+    // Interactive 3D portrait tilt: follows the pointer and smoothly resets.
+    const portrait = document.querySelector('.portrait');
+    const visual = document.querySelector('.visual');
+    const canTilt = window.matchMedia('(hover: hover) and (pointer: fine)').matches
+      && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (portrait && visual && canTilt) {
+      visual.addEventListener('pointermove', event => {
+        const rect = portrait.getBoundingClientRect();
+        const x = (event.clientX - (rect.left + rect.width / 2)) / (rect.width / 2);
+        const y = (event.clientY - (rect.top + rect.height / 2)) / (rect.height / 2);
+        const rotateY = Math.max(-1, Math.min(1, x)) * 13;
+        const rotateX = Math.max(-1, Math.min(1, y)) * -11;
+        portrait.style.transform = `perspective(1100px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.035)`;
+        portrait.classList.add('is-tilting');
+      });
+      visual.addEventListener('pointerleave', () => {
+        portrait.style.transform = 'perspective(1100px) rotateX(0deg) rotateY(0deg) scale(1)';
+        portrait.classList.remove('is-tilting');
+      });
+    }
     const observer = new IntersectionObserver(entries => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
