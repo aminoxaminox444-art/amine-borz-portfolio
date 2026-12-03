@@ -136,6 +136,16 @@
     .borz-ai-input{min-width:0;flex:1;padding:12px 13px;border:1px solid rgba(255,255,255,.12);border-radius:10px;background:#0d1b26;color:#f5f1fa;font:12px var(--sans);outline:none}
     .borz-ai-input:focus{border-color:rgba(102,240,220,.6)}.borz-ai-send{width:44px;border:0;border-radius:10px;background:linear-gradient(140deg,#26d9c2,#287fc0);color:#06151a;font-size:18px;font-weight:800;cursor:pointer}
     .borz-ai-send:disabled{opacity:.45;cursor:not-allowed}.borz-ai-note{padding:0 14px 10px;color:#748a96;font:9px var(--mono)}
+    .borz-ai-tools{display:flex;align-items:center;gap:6px}
+    .borz-ai-tool,.borz-ai-mic{border:1px solid rgba(102,240,220,.25);border-radius:8px;background:rgba(255,255,255,.04);color:#9deee2;padding:8px 9px;font:9px var(--mono);cursor:pointer}
+    .borz-ai-tool[aria-pressed="true"],.borz-ai-mic.listening{background:rgba(38,217,194,.18);border-color:#66f0dc}
+    .borz-ai-mic{font-size:15px;padding:7px 10px}
+    .borz-ai-contact{padding:15px;display:flex;flex-direction:column;gap:9px;border-top:1px solid rgba(255,255,255,.09);background:#0b1923}
+    .borz-ai-contact[hidden]{display:none}
+    .borz-ai-contact strong{font:10px var(--mono);letter-spacing:.12em;color:#79dcca}
+    .borz-ai-contact input,.borz-ai-contact textarea{width:100%;padding:10px;border:1px solid rgba(255,255,255,.13);border-radius:8px;background:#102330;color:#f5f1fa;font:12px var(--sans);resize:vertical}
+    .borz-ai-send-contact{padding:10px;border:0;border-radius:8px;background:linear-gradient(120deg,#26d9c2,#287fc0);color:#06151a;font:10px var(--mono);font-weight:700;cursor:pointer}
+    .borz-ai-contact small{color:#8096a1;font:9px var(--mono);line-height:1.5}
     @media(max-width:520px){.borz-ai-launch{right:14px;bottom:14px}.borz-ai-panel{right:10px;bottom:75px;width:calc(100vw - 20px);height:min(560px,calc(100dvh - 95px))}}
 
   </style>
@@ -268,11 +278,12 @@
   <section class="borz-ai-panel" id="borzAiPanel" role="dialog" aria-label="Chat with BORZ AI" aria-modal="false">
     <div class="borz-ai-head">
       <div class="borz-ai-brand"><div class="borz-ai-avatar">B.</div><div><div class="borz-ai-name">BORZ AI</div><span class="borz-ai-status">● ONLINE ASSISTANT</span></div></div>
-      <button class="borz-ai-close" id="borzAiClose" type="button" aria-label="Close chat">×</button>
+      <div class="borz-ai-tools"><button class="borz-ai-tool" id="borzAiContactToggle" type="button">CONTACT</button><button class="borz-ai-tool" id="borzAiVoiceToggle" type="button" aria-pressed="false">VOICE OFF</button><button class="borz-ai-close" id="borzAiClose" type="button" aria-label="Close chat">×</button></div>
     </div>
     <div class="borz-ai-messages" id="borzAiMessages" aria-live="polite"><div class="borz-ai-msg bot">Hey! I'm BORZ AI. Ask me about Amine, his projects, skills, or anything you'd like to know. 👋</div></div>
+    <form class="borz-ai-contact" id="borzAiContactForm" hidden><strong>CONTACT AMINE</strong><input id="borzAiContactName" maxlength="100" placeholder="Your name" required><input id="borzAiContactEmail" type="email" maxlength="180" placeholder="Your email" required><textarea id="borzAiContactMessage" maxlength="2000" rows="4" placeholder="Tell Amine about your idea or project (min. 10 characters)" required></textarea><button class="borz-ai-send-contact" type="submit">SEND REQUEST</button><small>Your details will be shared with Amine only to respond to this request.</small></form>
     <div class="borz-ai-note">AI-GENERATED ANSWERS · PLEASE DON'T SHARE PRIVATE INFORMATION</div>
-    <form class="borz-ai-form" id="borzAiForm"><input class="borz-ai-input" id="borzAiInput" type="text" maxlength="1200" placeholder="Ask me anything..." autocomplete="off" aria-label="Your message" required><button class="borz-ai-send" id="borzAiSend" type="submit" aria-label="Send message">➤</button></form>
+    <form class="borz-ai-form" id="borzAiForm"><input class="borz-ai-input" id="borzAiInput" type="text" maxlength="1200" placeholder="Ask me anything..." autocomplete="off" aria-label="Your message" required><button class="borz-ai-mic" id="borzAiMic" type="button" aria-label="Speak your message">🎙</button><button class="borz-ai-send" id="borzAiSend" type="submit" aria-label="Send message">➤</button></form>
   </section>
 
   <footer><div class="wrap footer-inner"><div>© <span id="year">2026</span> <strong>AMINE BORZ</strong></div><span class="footer-code">CODE WITH PURPOSE · LEARN EVERY DAY</span></div></footer>
@@ -287,7 +298,86 @@
     const aiInput = document.getElementById('borzAiInput');
     const aiMessages = document.getElementById('borzAiMessages');
     const aiSend = document.getElementById('borzAiSend');
+    const aiMic = document.getElementById('borzAiMic');
+    const aiVoiceToggle = document.getElementById('borzAiVoiceToggle');
+    const aiContactToggle = document.getElementById('borzAiContactToggle');
+    const aiContactForm = document.getElementById('borzAiContactForm');
     const aiHistory = [];
+    let aiVoiceEnabled = false;
+    let aiRecognition = null;
+
+    function speakBorz(text) {
+      if (!aiVoiceEnabled || !('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(text.slice(0, 1800));
+      utterance.lang = /[\u0600-\u06FF]/.test(text) ? 'ar-MA' : 'en-US';
+      utterance.rate = 1;
+      window.speechSynthesis.speak(utterance);
+    }
+
+    aiVoiceToggle.addEventListener('click', () => {
+      aiVoiceEnabled = !aiVoiceEnabled;
+      aiVoiceToggle.textContent = aiVoiceEnabled ? 'VOICE ON' : 'VOICE OFF';
+      aiVoiceToggle.setAttribute('aria-pressed', String(aiVoiceEnabled));
+      if (!aiVoiceEnabled && 'speechSynthesis' in window) window.speechSynthesis.cancel();
+    });
+
+    aiContactToggle.addEventListener('click', () => {
+      aiContactForm.hidden = !aiContactForm.hidden;
+      if (!aiContactForm.hidden) document.getElementById('borzAiContactName').focus();
+    });
+
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (SpeechRecognition) {
+      aiRecognition = new SpeechRecognition();
+      aiRecognition.interimResults = false;
+      aiRecognition.maxAlternatives = 1;
+      aiRecognition.lang = navigator.language || 'en-US';
+      aiRecognition.onresult = event => {
+        aiInput.value = event.results[0][0].transcript;
+        aiForm.requestSubmit();
+      };
+      aiRecognition.onerror = () => {
+        aiMic.classList.remove('listening');
+        addBorzMessage('Microphone issue. Check browser permission and try again.', 'bot', 'error');
+      };
+      aiRecognition.onend = () => aiMic.classList.remove('listening');
+      aiMic.addEventListener('click', () => {
+        try { aiRecognition.start(); aiMic.classList.add('listening'); } catch (_) {}
+      });
+    } else {
+      aiMic.disabled = true;
+      aiMic.title = 'Speech recognition is not supported in this browser.';
+    }
+
+    aiContactForm.addEventListener('submit', async event => {
+      event.preventDefault();
+      const submit = aiContactForm.querySelector('button[type="submit"]');
+      submit.disabled = true;
+      submit.textContent = 'SENDING...';
+      try {
+        const response = await fetch(BORZ_AI_ENDPOINT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            action: 'contact',
+            name: document.getElementById('borzAiContactName').value,
+            email: document.getElementById('borzAiContactEmail').value,
+            message: document.getElementById('borzAiContactMessage').value
+          })
+        });
+        const data = await response.json();
+        if (!response.ok || !data.success) throw new Error(data.error || 'Could not send your request.');
+        addBorzMessage(data.reply || 'Your request has been received.', 'bot');
+        aiContactForm.reset();
+        aiContactForm.hidden = true;
+      } catch (error) {
+        addBorzMessage(error.message || 'Could not send your request.', 'bot', 'error');
+      } finally {
+        submit.disabled = false;
+        submit.textContent = 'SEND REQUEST';
+      }
+    });
     function openBorzAi(open) {
       aiPanel.classList.toggle('open', open);
       aiLaunch.setAttribute('aria-expanded', String(open));
@@ -325,6 +415,7 @@
         if (!response.ok || !data.reply) throw new Error(data.error || 'The AI service could not reply.');
         typing.remove();
         addBorzMessage(data.reply, 'bot');
+        speakBorz(data.reply);
         aiHistory.push({ role: 'model', text: data.reply });
         if (aiHistory.length > 12) aiHistory.splice(0, aiHistory.length - 12);
       } catch (error) {
