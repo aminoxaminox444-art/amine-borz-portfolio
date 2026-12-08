@@ -211,7 +211,8 @@ export default {
       // ADMIN: AUTHENTICATION REQUIRED
       if (
         body.action === "admin_list" ||
-        body.action === "admin_update"
+        body.action === "admin_update" ||
+        body.action === "admin_events"
       ) {
         if (!isAdminAuthorized(request, env)) {
           await logSecurityEvent(env, request, "admin_auth_failed", body.action, 401);
