@@ -224,7 +224,14 @@ export default {
           });
         }
 
+        if (!env.BORZ_CONTACTS) {
+          return json({
+            error: "Contact database is not configured."
+          }, 503, cors);
+        }
+
         if (body.action === "admin_events") {
+          await logSecurityEvent(env, request, "admin_auth_success", body.action, 200);
           const result = await env.BORZ_CONTACTS.prepare(
             `SELECT id, created_at, event_type, ip_address, user_agent, cf_ray,
                     path, method, action, status_code, details
@@ -244,12 +251,6 @@ export default {
 
         if (body.action === "admin_list") {
           await logSecurityEvent(env, request, "admin_auth_success", body.action, 200);
-        }
-
-        if (!env.BORZ_CONTACTS) {
-          return json({
-            error: "Contact database is not configured."
-          }, 503, cors);
         }
 
         // GET CONTACT REQUESTS
@@ -272,6 +273,7 @@ export default {
 
         // UPDATE CONTACT STATUS
         if (body.action === "admin_update") {
+          await logSecurityEvent(env, request, "admin_auth_success", body.action, 200);
           const id = Number(body.id);
           const status = String(body.status || "");
 
