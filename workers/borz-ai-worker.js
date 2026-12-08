@@ -154,11 +154,24 @@ export default {
     }
 
     if (request.method !== "POST") {
+      await logSecurityEvent(env, request, "rejected_method", "", 405);
       return json({ error: "Use POST." }, 405, cors);
     }
 
     try {
-      const body = await request.json();
+      const rawBody = await request.text();
+
+      if (rawBody.length > 64000) {
+        await logSecurityEvent(env, request, "request_too_large", "", 413);
+        return json({ error: "Request body is too large." }, 413, cors);
+      }
+
+      const body = JSON.parse(rawBody);
+
+      if (!body || typeof body !== "object" || Array.isArray(body)) {
+        await logSecurityEvent(env, request, "invalid_request_body", "", 400);
+        return json({ error: "Invalid request body." }, 400, cors);
+      }
 
       // CONTACT FORM
       if (body.action === "contact") {
