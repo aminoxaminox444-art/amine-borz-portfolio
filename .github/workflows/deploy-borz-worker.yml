@@ -2,13 +2,6 @@ name: Deploy BORZ AI Worker
 
 on:
   workflow_dispatch:
-  push:
-    branches:
-      - main
-    paths:
-      - "workers/**"
-      - "wrangler.jsonc"
-      - ".github/workflows/deploy-borz-worker.yml"
 
 permissions:
   contents: read
