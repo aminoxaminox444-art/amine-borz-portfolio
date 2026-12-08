@@ -42,6 +42,30 @@ function isAdminAuthorized(request, env) {
   );
 }
 
+async function logSecurityEvent(env, request, eventType, action = "", statusCode = 0, details = {}) {
+  // Never store passwords, tokens, message bodies, or request payloads in the audit log.
+  if (!env.BORZ_CONTACTS) return;
+  try {
+    await env.BORZ_CONTACTS.prepare(
+      `INSERT INTO security_events
+       (event_type, ip_address, user_agent, cf_ray, path, method, action, status_code, details)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`
+    ).bind(
+      String(eventType).slice(0, 60),
+      (request.headers.get("CF-Connecting-IP") || "unknown").slice(0, 64),
+      (request.headers.get("User-Agent") || "unknown").slice(0, 300),
+      (request.headers.get("CF-Ray") || "").slice(0, 100),
+      new URL(request.url).pathname.slice(0, 200),
+      request.method.slice(0, 12),
+      String(action || "").slice(0, 60),
+      Number(statusCode) || 0,
+      JSON.stringify(details).slice(0, 1000)
+    ).run();
+  } catch {
+    // Security logging must never break the public portfolio or its API.
+  }
+}
+
 function isWebSearchRequest(text) {
   return /\b(latest|today|currently|current|recent|news|price|weather|search|look up|online|internet|web)\b|بحث|قلب|شوف ليا|آخر الأخبار|اليوم|دابا شحال|بغيت معلومات/i.test(text);
 }
@@ -123,15 +147,31 @@ export default {
     }
 
     if (origin !== ALLOWED_ORIGIN) {
+      await logSecurityEvent(env, request, "rejected_origin", "", 403, {
+        origin: origin || "missing"
+      });
       return json({ error: "Origin not allowed." }, 403, cors);
     }
 
     if (request.method !== "POST") {
+      await logSecurityEvent(env, request, "rejected_method", "", 405);
       return json({ error: "Use POST." }, 405, cors);
     }
 
     try {
-      const body = await request.json();
+      const rawBody = await request.text();
+
+      if (rawBody.length > 64000) {
+        await logSecurityEvent(env, request, "request_too_large", "", 413);
+        return json({ error: "Request body is too large." }, 413, cors);
+      }
+
+      const body = JSON.parse(rawBody);
+
+      if (!body || typeof body !== "object" || Array.isArray(body)) {
+        await logSecurityEvent(env, request, "invalid_request_body", "", 400);
+        return json({ error: "Invalid request body." }, 400, cors);
+      }
 
       // CONTACT FORM
       if (body.action === "contact") {
@@ -171,9 +211,11 @@ export default {
       // ADMIN: AUTHENTICATION REQUIRED
       if (
         body.action === "admin_list" ||
-        body.action === "admin_update"
+        body.action === "admin_update" ||
+        body.action === "admin_events"
       ) {
         if (!isAdminAuthorized(request, env)) {
+          await logSecurityEvent(env, request, "admin_auth_failed", body.action, 401);
           return json({
             error: "Unauthorized. Admin access required."
           }, 401, {
@@ -186,6 +228,29 @@ export default {
           return json({
             error: "Contact database is not configured."
           }, 503, cors);
+        }
+
+        if (body.action === "admin_events") {
+          await logSecurityEvent(env, request, "admin_auth_success", body.action, 200);
+          const result = await env.BORZ_CONTACTS.prepare(
+            `SELECT id, created_at, event_type, ip_address, user_agent, cf_ray,
+                    path, method, action, status_code, details
+             FROM security_events
+             ORDER BY id DESC
+             LIMIT 200`
+          ).all();
+
+          return json({
+            success: true,
+            events: result.results || []
+          }, 200, {
+            ...cors,
+            "Cache-Control": "no-store"
+          });
+        }
+
+        if (body.action === "admin_list") {
+          await logSecurityEvent(env, request, "admin_auth_success", body.action, 200);
         }
 
         // GET CONTACT REQUESTS
@@ -208,6 +273,7 @@ export default {
 
         // UPDATE CONTACT STATUS
         if (body.action === "admin_update") {
+          await logSecurityEvent(env, request, "admin_auth_success", body.action, 200);
           const id = Number(body.id);
           const status = String(body.status || "");
 
@@ -222,6 +288,12 @@ export default {
           const result = await env.BORZ_CONTACTS.prepare(
             "UPDATE contact_requests SET status = ? WHERE id = ?"
           ).bind(status, id).run();
+
+          await logSecurityEvent(env, request, "admin_contact_status_updated", body.action, 200, {
+            contact_id: id,
+            new_status: status,
+            changed: result.meta?.changes > 0
+          });
 
           return json({
             success: true,
@@ -355,6 +427,9 @@ export default {
       });
 
     } catch (error) {
+      await logSecurityEvent(env, request, "worker_error", "", 500, {
+        error_type: error?.name || "Error"
+      });
       return json({
         error: "Something went wrong. Please try again."
       }, 400, cors);

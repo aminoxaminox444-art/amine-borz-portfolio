@@ -269,6 +269,7 @@
 
         <div class="actions">
           <button id="refreshButton">↻ Refresh</button>
+          <button id="securityButton">Security Log</button>
           <button id="logoutButton" class="danger">Logout</button>
         </div>
       </div>
@@ -290,10 +291,22 @@
         </div>
       </div>
 
-      <div class="panel">
+      <div class="panel" id="contactsPanel">
         <div id="notice" role="status">Loading...</div>
         <div id="requests"></div>
       </div>
+
+      <section class="panel hidden" id="securityPanel" style="margin-top:18px">
+        <div class="toolbar">
+          <div>
+            <h1>Security Event Log</h1>
+            <p class="muted">Recent rejected origins, admin authentication attempts and admin changes. Maximum 200 events.</p>
+          </div>
+          <button id="backToContactsButton">Back to contacts</button>
+        </div>
+        <div id="securityNotice" class="muted" role="status">No events loaded.</div>
+        <div id="securityEvents"></div>
+      </section>
     </section>
 
   </main>
@@ -437,6 +450,51 @@
       }
     }
 
+    async function loadSecurityEvents() {
+      $("contactsPanel").classList.add("hidden");
+      $("securityPanel").classList.remove("hidden");
+      $("securityNotice").textContent = "Loading security events...";
+      $("securityButton").disabled = true;
+
+      try {
+        const data = await api("admin_events");
+        const events = data.events || [];
+        const container = $("securityEvents");
+        container.replaceChildren();
+
+        if (!events.length) {
+          $("securityNotice").textContent = "No security events recorded yet.";
+          return;
+        }
+
+        $("securityNotice").textContent = events.length + " recent event(s).";
+        for (const event of events) {
+          const card = createElement("article", "request");
+          const title = createElement("h3", "", event.event_type || "security_event");
+          const meta = createElement("div", "meta",
+            (event.created_at || "Unknown time") +
+            " · IP: " + (event.ip_address || "unknown") +
+            " · HTTP " + (event.status_code || "—"));
+          const path = createElement("div", "meta",
+            (event.method || "") + " " + (event.path || ""));
+          const action = createElement("div", "meta",
+            "Action: " + (event.action || "—") +
+            " · CF-Ray: " + (event.cf_ray || "—"));
+          const agent = createElement("div", "message",
+            "User-Agent: " + (event.user_agent || "unknown"));
+          const details = createElement("div", "meta",
+            "Details: " + (event.details || "{}"));
+          card.append(title, meta, path, action, agent, details);
+          container.append(card);
+        }
+      } catch (error) {
+        $("securityNotice").textContent =
+          "Could not load security log. Apply workers/contact-schema.sql to the D1 database first. " + error.message;
+      } finally {
+        $("securityButton").disabled = false;
+      }
+    }
+
     function logout() {
       adminToken = "";
       $("tokenInput").value = "";
@@ -474,7 +532,17 @@
       }
     });
 
-    $("refreshButton").addEventListener("click", loadRequests);
+    $("refreshButton").addEventListener("click", () => {
+      $("securityPanel").classList.add("hidden");
+      $("contactsPanel").classList.remove("hidden");
+      loadRequests();
+    });
+    $("securityButton").addEventListener("click", loadSecurityEvents);
+    $("backToContactsButton").addEventListener("click", () => {
+      $("securityPanel").classList.add("hidden");
+      $("contactsPanel").classList.remove("hidden");
+      loadRequests();
+    });
     $("logoutButton").addEventListener("click", logout);
   </script>
 </body>
