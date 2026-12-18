@@ -1,475 +1,65 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#071018">
-  <meta name="description" content="Amine Borz — Développement Digital student from Morocco. Explore my web development, programming and database projects.">
-  <meta property="og:title" content="AMINE BORZ — Digital Developer Portfolio">
-  <meta property="og:description" content="Learning by building. A portfolio of projects, skills and progress.">
-  <meta property="og:type" content="website">
-  <title>AMINE BORZ — Digital Developer Portfolio</title>
-  <link rel="icon" type="image/png" href="images/favicon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-    :root{color-scheme:dark;--bg:#071018;--surface:#0d1b26;--surface2:#122432;--text:#f5f1fa;--muted:#a6bac5;--line:rgba(255,255,255,.10);--red:#26d9c2;--pink:#66f0dc;--violet:#428cff;--glow:0 0 55px rgba(38,217,194,.16);--mono:"DM Mono",monospace;--sans:"Space Grotesk",sans-serif}
-    *{box-sizing:border-box;margin:0;padding:0}
-    html{scroll-behavior:smooth;scroll-padding-top:88px}
-    body{font-family:var(--sans);background:var(--bg);color:var(--text);line-height:1.65;overflow-x:hidden}
-    body:before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background:radial-gradient(ellipse at 82% 12%,rgba(66,140,255,.15),transparent 32%),radial-gradient(ellipse at 8% 42%,rgba(38,217,194,.12),transparent 32%),linear-gradient(rgba(255,255,255,.022) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.022) 1px,transparent 1px);background-size:auto,auto,48px 48px,48px 48px}
-    body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,transparent 65%,var(--bg))}
-    a{color:inherit;text-decoration:none}
-    button{font:inherit}
-    .wrap{width:min(1160px,calc(100% - 48px));margin-inline:auto}
-    .mono,.eyebrow,.nav-state,.section-kicker,.index,.micro,.footer-code{font-family:var(--mono)}
-    .topbar{position:sticky;top:0;z-index:50;background:rgba(8,7,13,.82);backdrop-filter:blur(20px);border-bottom:1px solid var(--line)}
-    .nav{height:78px;display:flex;align-items:center;justify-content:space-between;gap:24px}
-    .brand{font-size:24px;font-weight:700;letter-spacing:.16em}.brand span{color:var(--red);text-shadow:0 0 22px rgba(38,217,194,.7)}
-    .navlinks{display:flex;align-items:center;gap:30px;color:var(--muted);font-size:13px}
-    .navlinks a{transition:color .2s}.navlinks a:hover,.navlinks a:focus-visible{color:var(--red)}
-    .nav-state{font-size:10px;letter-spacing:.08em;color:#70e8d7;border:1px solid rgba(38,217,194,.3);border-radius:99px;padding:8px 12px}
-    .nav-state i{display:inline-block;width:6px;height:6px;background:#66f0dc;border-radius:50%;margin-right:7px;box-shadow:0 0 12px #26d9c2}
-    .menu-toggle{display:none;background:transparent;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:8px 11px}
-    .hero{min-height:690px;display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:48px;padding-block:86px 90px;position:relative}
-    .eyebrow{display:flex;align-items:center;gap:12px;color:#70e8d7;font-size:10px;letter-spacing:.22em;text-transform:uppercase}
-    .eyebrow:before{content:"";width:30px;height:1px;background:var(--red);box-shadow:0 0 12px var(--red)}
-    h1{font-size:clamp(64px,9vw,112px);line-height:.88;letter-spacing:-.085em;margin:28px 0 24px}
-    h1 .outline{display:block;color:transparent;-webkit-text-stroke:1px rgba(245,241,250,.78)}
-    h1 .solid{display:block;color:var(--text);text-shadow:0 0 38px rgba(38,217,194,.15)}
-    h1 .solid span{color:var(--red)}
-    .hero-copy{max-width:610px;color:var(--muted);font-size:17px}
-    .hero-copy strong{color:var(--text);font-weight:600}
-    .hero-actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:32px}
-    .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:13px 19px;border:1px solid var(--line);border-radius:8px;font-size:12px;font-weight:700;transition:transform .22s,border-color .22s,box-shadow .22s}
-    .btn:hover{transform:translateY(-3px);border-color:rgba(38,217,194,.55);box-shadow:var(--glow)}
-    .btn-primary{background:linear-gradient(115deg,var(--red),#178fbd);border-color:transparent;color:white;box-shadow:0 10px 32px rgba(38,217,194,.18)}
-    .btn-ghost{background:rgba(255,255,255,.025)}
-    .hero-meta{display:flex;gap:22px;flex-wrap:wrap;margin-top:36px;color:#8f879b;font:10px var(--mono);letter-spacing:.06em}
-    .hero-meta span:before{content:"✳";color:var(--red);margin-right:8px}
-    .visual{min-height:450px;position:relative;display:grid;place-items:center;isolation:isolate}
-    .halo{position:absolute;width:min(420px,90vw);aspect-ratio:1;border:1px solid rgba(38,217,194,.24);border-radius:50%;transform:rotate(-22deg);box-shadow:inset 0 0 70px rgba(38,217,194,.045),0 0 70px rgba(38,217,194,.07);z-index:-1}
-    .halo:before,.halo:after{content:"";position:absolute;inset:25px;border:1px solid rgba(66,140,255,.3);border-radius:50%;transform:rotate(55deg) scaleX(.72)}
-    .halo:after{inset:55px;border-color:rgba(38,217,194,.24);transform:rotate(-42deg) scaleX(.7)}
-    .visual{perspective:1100px}.portrait{width:300px;height:390px;padding:5px;border-radius:24px;background:linear-gradient(145deg,rgba(102,240,220,.8),rgba(66,140,255,.55));transform:perspective(1100px) rotateX(0deg) rotateY(0deg) scale(1);transform-style:preserve-3d;will-change:transform;transition:transform .16s ease-out,box-shadow .2s ease;box-shadow:0 24px 70px rgba(0,0,0,.48),0 0 34px rgba(38,217,194,.12);position:relative;overflow:hidden}
-    .portrait:after{content:"";position:absolute;inset:5px;border:1px solid rgba(255,255,255,.2);border-radius:20px;pointer-events:none}
-    .portrait img{width:100%;height:100%;display:block;object-fit:cover;object-position:center 28%;border-radius:19px;background:#122432;transform:translateZ(18px) scale(1.035);transition:transform .2s ease;backface-visibility:hidden}.portrait.is-tilting{box-shadow:0 32px 85px rgba(0,0,0,.58),0 0 55px rgba(38,217,194,.28)}
-    .float-card{position:absolute;background:rgba(16,14,24,.94);border:1px solid rgba(38,217,194,.28);border-radius:9px;padding:12px 15px;color:#8cf5e4;font:10px var(--mono);box-shadow:0 18px 50px rgba(0,0,0,.45);backdrop-filter:blur(12px)}
-    .float-one{right:0;bottom:65px}.float-two{left:0;top:72px;color:#a4d8ff;border-color:rgba(66,140,255,.35)}
-    .scroll-cue{position:absolute;bottom:28px;left:0;color:#777082;font:9px var(--mono);letter-spacing:.18em}
-    .scroll-cue:after{content:"";display:inline-block;width:45px;height:1px;background:var(--red);vertical-align:middle;margin-left:12px}
-    .section{padding:100px 0;border-top:1px solid var(--line);position:relative}
-    .section-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:38px}
-    .section-kicker{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#70e8d7}
-    h2{font-size:clamp(34px,5vw,54px);letter-spacing:-.06em;line-height:1.05;margin-top:9px}
-    .section-note{max-width:350px;color:var(--muted);font-size:13px}
-    .about-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:18px}
-    .panel{background:linear-gradient(145deg,rgba(23,19,32,.94),rgba(13,11,19,.94));border:1px solid var(--line);border-radius:15px;box-shadow:0 22px 65px rgba(0,0,0,.18)}
-    .about-copy{padding:30px;color:var(--muted);font-size:15px}
-    .about-copy p+p{margin-top:18px}.about-copy strong{color:var(--text)}
-    .terminal{padding:28px;font:12px/2.05 var(--mono);color:#a6bac5}
-    .terminal .prompt{color:var(--red)}.terminal b{color:#f5f1fa;font-weight:500}
-    .terminal .comment{color:#756d80}
-    .focus-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
-    .focus{padding:20px 21px;background:rgba(255,255,255,.025);border:1px solid var(--line);border-radius:11px}
-    .focus small{display:block;color:var(--red);font:9px var(--mono);letter-spacing:.14em;margin-bottom:8px}
-    .focus strong{font-size:14px}
-    .skills-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
-    .skills-grid{perspective:1100px}
-    .skill{position:relative;padding:20px;background:linear-gradient(145deg,rgba(25,53,67,.98),rgba(8,24,35,.98));border:1px solid rgba(102,240,220,.25);border-radius:11px;transform:rotateX(5deg) rotateY(-4deg);transform-style:preserve-3d;box-shadow:0 14px 0 rgba(4,13,21,.9),0 24px 35px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.12);transition:transform .28s ease,box-shadow .28s ease,border-color .28s ease}
-    .skill:before{content:"";position:absolute;inset:0;border-radius:11px;border:1px solid rgba(102,240,220,.16);background:linear-gradient(135deg,rgba(102,240,220,.09),transparent 55%);transform:translateZ(-10px) translateY(7px);pointer-events:none}
-    .skill:hover{transform:rotateX(0) rotateY(0) translateY(-8px) translateZ(18px);border-color:rgba(102,240,220,.65);box-shadow:0 20px 0 rgba(4,13,21,.85),0 35px 48px rgba(0,0,0,.42),0 0 28px rgba(38,217,194,.12)}
-    .skill>*{position:relative;transform:translateZ(18px)}
-    .skill .symbol{font-size:20px;color:var(--red);margin-bottom:13px}
-    .skill small{display:block;color:#91889e;font:9px var(--mono);letter-spacing:.12em;margin-bottom:5px}
-    .skill strong{font-size:15px}
-    .skill em{display:block;font:9px var(--mono);font-style:normal;color:#8d83a0;margin-top:8px}
-    .projects{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-    .project{padding:24px;min-height:290px;display:flex;flex-direction:column;position:relative;overflow:hidden;transition:.25s}
-    .project:before{content:"";position:absolute;width:170px;height:170px;border-radius:50%;right:-85px;top:-95px;background:rgba(38,217,194,.08);filter:blur(4px);transition:.3s}
-    .project:hover{transform:translateY(-6px);border-color:rgba(38,217,194,.45);box-shadow:var(--glow)}
-    .project:hover:before{transform:scale(1.5)}
-    .project-top{display:flex;justify-content:space-between;align-items:center}
-    .index{font-size:10px;color:var(--red);letter-spacing:.1em}
-    .project-mark{font:18px var(--mono);color:#428cff}
-    .project h3{font-size:21px;letter-spacing:-.03em;margin:28px 0 10px}
-    .project p{color:var(--muted);font-size:13px;flex:1}
-    .tags{display:flex;gap:7px;flex-wrap:wrap;margin-top:20px}
-    .tag{font-size:9px;color:#c7bdcf;border:1px solid var(--line);border-radius:5px;padding:5px 8px}
-    .project-link{display:inline-flex;align-items:center;gap:8px;color:#70e8d7;font:10px var(--mono);margin-top:22px}
-    .project-link:hover{color:white}
-    .journey{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
-    .step{padding:23px;border-left:2px solid rgba(38,217,194,.55);background:linear-gradient(90deg,rgba(38,217,194,.07),transparent);border-radius:0 10px 10px 0}
-    .step small{color:var(--red);font:9px var(--mono);letter-spacing:.13em}
-    .step h3{font-size:17px;margin:9px 0 6px}.step p{font-size:12px;color:var(--muted)}
-    .contact-box{display:flex;align-items:center;justify-content:space-between;gap:28px;padding:42px;background:radial-gradient(ellipse at 90% 20%,rgba(66,140,255,.16),transparent 35%),linear-gradient(110deg,rgba(12,42,54,.95),rgba(17,14,25,.96));border:1px solid rgba(38,217,194,.28);border-radius:17px}
-    .contact-box p{color:var(--muted);font-size:14px;margin-top:9px;max-width:560px}
-    footer{padding:30px 0;color:#82798e;font:10px var(--mono)}
-    .footer-inner{display:flex;justify-content:space-between;gap:16px}
-    .footer-inner strong{color:#c8bdce;font-weight:500}
-    .reveal{opacity:0;transform:translateY(18px);transition:opacity .65s ease,transform .65s ease}
-    .reveal.visible{opacity:1;transform:translateY(0)}
-    :focus-visible{outline:2px solid var(--red);outline-offset:4px}
-    @media(max-width:900px){.hero{grid-template-columns:1fr .8fr;gap:18px}.portrait{width:250px;height:330px}.skills-grid{grid-template-columns:repeat(3,1fr)}.projects{grid-template-columns:repeat(2,1fr)}}
-    @media(max-width:680px){.skill{transform:rotateX(3deg) rotateY(-2deg)}.wrap{width:min(100% - 32px,1160px)}.nav{height:70px}.menu-toggle{display:block}.nav-state{display:none}.navlinks{display:none;position:absolute;top:70px;left:0;right:0;padding:18px 22px 22px;background:rgba(8,7,13,.98);border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start;gap:17px}.navlinks.open{display:flex}.hero{grid-template-columns:1fr;text-align:center;padding:78px 0 78px;gap:15px}.eyebrow{justify-content:center}.hero-copy{margin-inline:auto;font-size:15px}.hero-actions{justify-content:center}.hero-meta{justify-content:center}.visual{min-height:350px}.portrait{width:min(250px,76vw);height:320px}.halo{width:310px}.float-one{right:2px;bottom:38px}.float-two{left:2px;top:45px}.scroll-cue{display:none}.section{padding:76px 0}.section-head{display:block}.section-note{margin-top:12px}.about-grid{grid-template-columns:1fr}.focus-strip{grid-template-columns:1fr}.skills-grid{grid-template-columns:repeat(2,1fr)}.projects{grid-template-columns:1fr}.project{min-height:255px}.journey{grid-template-columns:1fr}.contact-box{display:block;padding:28px}.contact-box .btn{margin-top:22px}.footer-inner{display:block}.footer-inner span{display:block;margin-top:8px}}
-    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}.reveal{opacity:1;transform:none}}
-
-    /* BORZ AI chat assistant */
-    .borz-ai-launch{position:fixed;right:24px;bottom:24px;z-index:90;display:flex;align-items:center;gap:10px;padding:12px 17px;border:1px solid rgba(102,240,220,.55);border-radius:999px;background:linear-gradient(120deg,#123747,#101c2a);color:#eafffb;box-shadow:0 12px 38px rgba(0,0,0,.42),0 0 28px rgba(38,217,194,.16);cursor:pointer;font:11px var(--mono);letter-spacing:.08em;transition:transform .2s,box-shadow .2s}
-    .borz-ai-launch:hover{transform:translateY(-4px);box-shadow:0 16px 45px rgba(0,0,0,.5),0 0 35px rgba(38,217,194,.28)}
-    .borz-ai-dot{width:9px;height:9px;border-radius:50%;background:#66f0dc;box-shadow:0 0 14px #66f0dc}
-    .borz-ai-panel{position:fixed;right:24px;bottom:88px;z-index:91;width:min(390px,calc(100vw - 28px));height:min(560px,calc(100dvh - 125px));display:none;flex-direction:column;overflow:hidden;border:1px solid rgba(102,240,220,.3);border-radius:18px;background:rgba(7,16,24,.97);box-shadow:0 25px 90px rgba(0,0,0,.62),0 0 45px rgba(38,217,194,.12);backdrop-filter:blur(22px)}
-    .borz-ai-panel.open{display:flex;animation:borzAiIn .22s ease-out}
-    @keyframes borzAiIn{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
-    .borz-ai-head{display:flex;align-items:center;justify-content:space-between;padding:17px 18px;border-bottom:1px solid rgba(255,255,255,.09);background:linear-gradient(110deg,rgba(38,217,194,.1),rgba(66,140,255,.08))}
-    .borz-ai-brand{display:flex;align-items:center;gap:11px}.borz-ai-avatar{width:36px;height:36px;display:grid;place-items:center;border-radius:11px;background:linear-gradient(145deg,#26d9c2,#287fc0);color:#06131b;font-weight:800;box-shadow:0 0 22px rgba(38,217,194,.22)}
-    .borz-ai-name{font-size:13px;font-weight:700;letter-spacing:.08em}.borz-ai-status{display:block;color:#79dcca;font:9px var(--mono);margin-top:2px}
-    .borz-ai-close{width:32px;height:32px;border:1px solid rgba(255,255,255,.12);border-radius:9px;background:transparent;color:#d9e8ec;cursor:pointer;font-size:18px}
-    .borz-ai-messages{flex:1;overflow-y:auto;padding:17px 14px;display:flex;flex-direction:column;gap:12px;scroll-behavior:smooth}
-    .borz-ai-msg{max-width:88%;padding:11px 13px;border-radius:13px;font-size:12px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
-    .borz-ai-msg.bot{align-self:flex-start;color:#d9e7ec;background:#112432;border:1px solid rgba(102,240,220,.12);border-top-left-radius:4px}
-    .borz-ai-msg.user{align-self:flex-end;color:#06151a;background:linear-gradient(120deg,#66f0dc,#66bde9);border-top-right-radius:4px}
-    .borz-ai-msg.error{color:#ffd0d0;border-color:rgba(255,100,100,.25)}
-    .borz-ai-typing{color:#79dcca;font:10px var(--mono);padding:2px 4px}
-    .borz-ai-form{display:flex;gap:8px;padding:12px;border-top:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.02)}
-    .borz-ai-input{min-width:0;flex:1;padding:12px 13px;border:1px solid rgba(255,255,255,.12);border-radius:10px;background:#0d1b26;color:#f5f1fa;font:12px var(--sans);outline:none}
-    .borz-ai-input:focus{border-color:rgba(102,240,220,.6)}.borz-ai-send{width:44px;border:0;border-radius:10px;background:linear-gradient(140deg,#26d9c2,#287fc0);color:#06151a;font-size:18px;font-weight:800;cursor:pointer}
-    .borz-ai-send:disabled{opacity:.45;cursor:not-allowed}.borz-ai-note{padding:0 14px 10px;color:#748a96;font:9px var(--mono)}
-    .borz-ai-tools{display:flex;align-items:center;gap:6px}
-    .borz-ai-tool,.borz-ai-mic{border:1px solid rgba(102,240,220,.25);border-radius:8px;background:rgba(255,255,255,.04);color:#9deee2;padding:8px 9px;font:9px var(--mono);cursor:pointer}
-    .borz-ai-tool[aria-pressed="true"],.borz-ai-mic.listening{background:rgba(38,217,194,.18);border-color:#66f0dc}
-    .borz-ai-mic{font-size:15px;padding:7px 10px}
-    .borz-ai-contact{padding:15px;display:flex;flex-direction:column;gap:9px;border-top:1px solid rgba(255,255,255,.09);background:#0b1923}
-    .borz-ai-contact[hidden]{display:none}
-    .borz-ai-contact strong{font:10px var(--mono);letter-spacing:.12em;color:#79dcca}
-    .borz-ai-contact input,.borz-ai-contact textarea{width:100%;padding:10px;border:1px solid rgba(255,255,255,.13);border-radius:8px;background:#102330;color:#f5f1fa;font:12px var(--sans);resize:vertical}
-    .borz-ai-send-contact{padding:10px;border:0;border-radius:8px;background:linear-gradient(120deg,#26d9c2,#287fc0);color:#06151a;font:10px var(--mono);font-weight:700;cursor:pointer}
-    .borz-ai-contact small{color:#8096a1;font:9px var(--mono);line-height:1.5}
-    @media(max-width:520px){.borz-ai-launch{right:14px;bottom:14px}.borz-ai-panel{right:10px;bottom:75px;width:calc(100vw - 20px);height:min(560px,calc(100dvh - 95px))}}
-
-  </style>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10100f">
+<meta name="description" content="Amine Borz — Digital Development student building thoughtful web experiences, software and database projects.">
+<meta property="og:title" content="AMINE BORZ — Developer Portfolio"><meta property="og:description" content="Learn. Build. Refine. The work and journey of Amine Borz."><meta property="og:type" content="website">
+<title>AMINE BORZ — Developer Portfolio</title>
+<link rel="icon" type="image/png" href="images/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#10100f;--panel:#191917;--panel2:#20201d;--ink:#f2efe7;--muted:#aaa69b;--dim:#77746c;--line:rgba(242,239,231,.13);--accent:#d46b45;--accent2:#ef9b70;--mono:"DM Mono",monospace;--sans:"Manrope",sans-serif;--max:1180px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 var(--sans);overflow-x:hidden}body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 78% 12%,rgba(212,107,69,.11),transparent 30%),linear-gradient(rgba(255,255,255,.018) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.018) 1px,transparent 1px);background-size:auto,56px 56px,56px 56px}a{color:inherit;text-decoration:none}button{font:inherit}.wrap{width:min(var(--max),calc(100% - 48px));margin:auto}.mono,.eyebrow,.nav-meta,.section-no,.micro,.status,.footer-meta{font-family:var(--mono)}
+header{position:sticky;top:0;z-index:20;background:rgba(16,16,15,.88);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}.logo{font-size:22px;font-weight:800;letter-spacing:.17em}.logo b{color:var(--accent);font-weight:800}.navlinks{display:flex;gap:30px;color:var(--muted);font-size:12px}.navlinks a:hover{color:var(--accent2)}.nav-meta{font-size:9px;color:#c9b6a9;letter-spacing:.12em;border:1px solid var(--line);padding:8px 11px;border-radius:3px}.nav-meta i{display:inline-block;width:6px;height:6px;border-radius:50%;background:#9dbb8b;margin-right:7px}.menu{display:none;color:var(--ink);background:none;border:1px solid var(--line);padding:8px 11px;border-radius:4px}
+.hero{min-height:690px;display:grid;grid-template-columns:1.15fr .85fr;gap:54px;align-items:center;padding:88px 0 92px;position:relative}.eyebrow{font-size:10px;letter-spacing:.2em;color:var(--accent2);text-transform:uppercase}.eyebrow:before{content:"";display:inline-block;width:25px;height:1px;background:var(--accent);vertical-align:middle;margin-right:12px}.hero h1{font-size:clamp(68px,9vw,116px);line-height:.88;letter-spacing:-.09em;margin:27px 0 25px}.hero h1 span{display:block}.hero h1 .ghost{color:transparent;-webkit-text-stroke:1px rgba(242,239,231,.62)}.hero h1 .name{color:var(--ink)}.hero h1 em{font-style:normal;color:var(--accent)}.intro{max-width:570px;color:var(--muted);font-size:16px}.intro strong{color:var(--ink);font-weight:700}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}.btn{display:inline-flex;align-items:center;gap:12px;padding:12px 17px;border:1px solid var(--line);border-radius:3px;font:10px var(--mono);letter-spacing:.1em;transition:.2s}.btn:hover{transform:translateY(-3px);border-color:var(--accent)}.btn.primary{background:var(--accent);color:#170e0a;border-color:var(--accent);font-weight:500}.btn.primary:hover{background:var(--accent2)}.hero-foot{display:flex;gap:23px;flex-wrap:wrap;margin-top:35px;color:var(--dim);font:9px var(--mono);letter-spacing:.1em}.hero-foot span:before{content:"/";color:var(--accent);margin-right:8px}
+.portrait-stage{min-height:470px;display:grid;place-items:center;position:relative;perspective:1000px}.portrait-frame{position:relative;width:min(330px,78%);height:420px;padding:7px;background:linear-gradient(145deg,#e3a17e,#6b3928 50%,#28211d);transform:rotate(2deg);box-shadow:22px 25px 0 rgba(212,107,69,.08),0 28px 70px rgba(0,0,0,.48);transition:transform .25s}.portrait-frame img{width:100%;height:100%;display:block;object-fit:cover;object-position:center 25%;background:#25231f;filter:saturate(.82) contrast(1.04)}.portrait-frame:after{content:"";position:absolute;inset:7px;border:1px solid rgba(255,255,255,.22);pointer-events:none}.portrait-label{position:absolute;bottom:15px;left:-25px;background:var(--panel);border:1px solid var(--line);padding:13px 17px;box-shadow:0 14px 35px #0008}.portrait-label b{display:block;font-size:12px;letter-spacing:.08em}.portrait-label small{color:var(--accent2);font:9px var(--mono)}.portrait-index{position:absolute;right:-5px;top:25px;color:var(--dim);font:10px var(--mono);writing-mode:vertical-rl;letter-spacing:.16em}.orbit{position:absolute;width:390px;height:390px;border:1px solid rgba(212,107,69,.18);border-radius:50%;transform:rotate(-25deg) scaleY(.72);pointer-events:none}.orbit:after{content:"";position:absolute;inset:25px;border:1px dashed rgba(242,239,231,.13);border-radius:50%}.side-note{position:absolute;right:0;bottom:4px;color:var(--dim);font:9px var(--mono);letter-spacing:.15em}
+.section{padding:94px 0;border-top:1px solid var(--line)}.section-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:34px}.section-no{font-size:10px;letter-spacing:.18em;color:var(--accent2)}h2{font-size:clamp(36px,5vw,56px);letter-spacing:-.065em;line-height:1.04;margin:9px 0 0}.section-note{max-width:370px;color:var(--muted);font-size:13px}.about-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:16px}.panel{background:linear-gradient(145deg,#1b1b18,#151513);border:1px solid var(--line);border-radius:5px}.about-copy{padding:30px;color:var(--muted);font-size:14px}.about-copy p{margin:0 0 16px}.about-copy p:last-child{margin:0}.about-copy strong{color:var(--ink)}.terminal{padding:25px;font:11px/2.1 var(--mono);color:var(--muted)}.terminal .prompt{color:var(--accent2)}.terminal b{color:var(--ink);font-weight:400}.terminal .comment{color:var(--dim)}.focus-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}.focus{padding:17px 19px;background:#171715;border:1px solid var(--line)}.focus small{display:block;color:var(--accent2);font:9px var(--mono);margin-bottom:7px}.focus strong{font-size:13px}
+.skills{display:grid;grid-template-columns:repeat(4,1fr);gap:11px}.skill{padding:19px;background:var(--panel);border:1px solid var(--line);min-height:115px;transition:.22s}.skill:hover{transform:translateY(-5px);border-color:rgba(212,107,69,.65);background:#211d19}.skill small{display:block;color:var(--accent2);font:9px var(--mono);letter-spacing:.1em;margin-bottom:10px}.skill b{font-size:14px}.skill span{display:block;color:var(--dim);font-size:10px;margin-top:5px}
+.projects{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.project{padding:23px;min-height:280px;display:flex;flex-direction:column;position:relative;overflow:hidden;transition:.22s}.project:hover{transform:translateY(-5px);border-color:rgba(212,107,69,.55)}.project-head{display:flex;justify-content:space-between;color:var(--accent2);font:10px var(--mono)}.project-icon{font-size:18px}.project h3{font-size:20px;letter-spacing:-.04em;margin:27px 0 9px}.project p{font-size:12px;color:var(--muted);margin:0;flex:1}.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:18px}.tag{font:9px var(--mono);padding:5px 7px;border:1px solid var(--line);color:#c5bfb4}.project-link{margin-top:20px;color:var(--accent2);font:10px var(--mono);letter-spacing:.08em}.project-link:hover{color:var(--ink)}
+.path{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.path-card{padding:23px;border-top:2px solid var(--accent);background:linear-gradient(180deg,rgba(212,107,69,.07),transparent)}.path-card small{color:var(--accent2);font:9px var(--mono);letter-spacing:.12em}.path-card h3{font-size:17px;margin:9px 0 5px}.path-card p{font-size:12px;color:var(--muted);margin:0}.contact{display:flex;align-items:center;justify-content:space-between;gap:28px;padding:37px;background:linear-gradient(110deg,#211b17,#171715);border:1px solid rgba(212,107,69,.36)}.contact p{max-width:560px;color:var(--muted);font-size:13px}.contact-links{display:flex;gap:9px;flex-wrap:wrap}footer{padding:27px 0;color:var(--dim);font:9px var(--mono);letter-spacing:.08em}.footer-inner{display:flex;justify-content:space-between;gap:15px}.footer-inner b{color:var(--ink);font-weight:500}
+.reveal{opacity:0;transform:translateY(17px);transition:opacity .65s,transform .65s}.reveal.visible{opacity:1;transform:translateY(0)}:focus-visible{outline:2px solid var(--accent2);outline-offset:4px}
+@media(max-width:900px){.hero{gap:20px}.portrait-frame{width:270px;height:360px}.orbit{width:330px;height:330px}.skills{grid-template-columns:repeat(3,1fr)}.projects{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:680px){.wrap{width:calc(100% - 32px)}.nav{height:68px}.menu{display:block}.nav-meta{display:none}.navlinks{display:none;position:absolute;top:68px;left:0;right:0;padding:18px 22px;background:#141412;border-bottom:1px solid var(--line);flex-direction:column;gap:15px}.navlinks.open{display:flex}.hero{grid-template-columns:1fr;text-align:center;padding:70px 0 65px;gap:8px}.eyebrow:before{display:none}.intro{margin:auto;font-size:14px}.actions,.hero-foot{justify-content:center}.portrait-stage{min-height:385px}.portrait-frame{width:245px;height:325px}.orbit{width:300px;height:300px}.portrait-label{left:-8px}.side-note{right:5px}.section{padding:72px 0}.section-head{display:block}.section-note{margin-top:12px}.about-grid{grid-template-columns:1fr}.focus-grid{grid-template-columns:1fr}.skills{grid-template-columns:repeat(2,1fr)}.projects,.path{grid-template-columns:1fr}.project{min-height:245px}.contact{display:block;padding:27px}.contact-links{margin-top:20px}.footer-inner{display:block}.footer-inner span{display:block;margin-top:8px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}.reveal{opacity:1;transform:none}}
+/* BORZ AI assistant — existing Cloudflare Worker integration retained */
+.ai-launch{position:fixed;right:22px;bottom:22px;z-index:90;display:flex;align-items:center;gap:9px;padding:12px 16px;border:1px solid rgba(212,107,69,.65);border-radius:3px;background:#211914;color:var(--ink);box-shadow:0 12px 38px #0009;cursor:pointer;font:10px var(--mono);letter-spacing:.08em}.ai-dot{width:8px;height:8px;border-radius:50%;background:#9dbb8b;box-shadow:0 0 10px #9dbb8b}.ai-panel{position:fixed;right:22px;bottom:82px;z-index:91;width:min(390px,calc(100vw - 24px));height:min(550px,calc(100dvh - 110px));display:none;flex-direction:column;overflow:hidden;border:1px solid rgba(212,107,69,.4);border-radius:7px;background:rgba(19,19,17,.98);box-shadow:0 25px 80px #000b;backdrop-filter:blur(20px)}.ai-panel.open{display:flex}.ai-head{display:flex;justify-content:space-between;align-items:center;padding:15px;border-bottom:1px solid var(--line)}.ai-title{font-size:12px;font-weight:800;letter-spacing:.1em}.ai-status{display:block;color:var(--accent2);font:9px var(--mono)}.ai-tools{display:flex;gap:5px}.ai-tools button,.ai-close{border:1px solid var(--line);background:#22211e;color:var(--ink);padding:7px;border-radius:3px;font:9px var(--mono);cursor:pointer}.ai-messages{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:10px}.ai-msg{max-width:88%;padding:10px 12px;border-radius:5px;font-size:12px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}.ai-msg.bot{align-self:flex-start;background:#24231f;color:var(--ink)}.ai-msg.user{align-self:flex-end;background:#75412d;color:white}.ai-msg.error{color:#ffc5b8;border:1px solid #75412d}.ai-contact{padding:12px;display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--line)}.ai-contact[hidden]{display:none}.ai-contact strong{font:10px var(--mono);color:var(--accent2)}.ai-contact input,.ai-contact textarea{width:100%;padding:10px;background:#22211e;border:1px solid var(--line);color:var(--ink);font:12px var(--sans)}.ai-contact button{padding:10px;background:var(--accent);border:0;color:#160e0a;font:10px var(--mono);cursor:pointer}.ai-contact small,.ai-note{color:var(--dim);font:9px var(--mono);padding:0 12px 9px}.ai-form{display:flex;gap:7px;padding:11px;border-top:1px solid var(--line)}.ai-input{min-width:0;flex:1;padding:11px;background:#22211e;border:1px solid var(--line);color:var(--ink);border-radius:3px}.ai-send{padding:0 15px;background:var(--accent);border:0;color:#160e0a;border-radius:3px;cursor:pointer}.ai-send:disabled{opacity:.5}.ai-mic{background:#22211e;border:1px solid var(--line);color:var(--ink);padding:0 10px;border-radius:3px;cursor:pointer}.ai-mic:disabled{opacity:.4}
+@media(max-width:520px){.ai-launch{right:12px;bottom:12px}.ai-panel{right:8px;bottom:70px;width:calc(100vw - 16px)}}
+</style>
 </head>
 <body>
-  <header class="topbar">
-    <nav class="nav wrap" aria-label="Main navigation">
-      <a class="brand" href="#home" aria-label="Borz home">BORZ<span>.</span></a>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navlinks">MENU</button>
-      <div class="navlinks" id="navlinks">
-        <a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#journey">Journey</a><a href="#contact">Contact</a>
-      </div>
-      <span class="nav-state"><i></i>LEARNING · BUILDING · GROWING</span>
-    </nav>
-  </header>
-
-  <main>
-    <section class="hero wrap" id="home">
-      <div class="reveal">
-        <div class="eyebrow">Développement Digital · Morocco</div>
-        <h1><span class="outline">AMINE</span><span class="solid">BOR<span>Z.</span></span></h1>
-        <p class="hero-copy"><strong>Digital Development student</strong> learning to turn ideas into useful digital experiences. I explore web development, programming and databases by building projects and practising step by step.</p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="#projects">EXPLORE MY WORK <span>↗</span></a>
-          <a class="btn btn-ghost" href="https://github.com/aminoxaminox444-art" target="_blank" rel="noopener noreferrer">GITHUB PROFILE ↗</a>
-        </div>
-        <div class="hero-meta"><span>BASED IN MOROCCO</span><span>STUDENT DEVELOPER</span><span>ALWAYS LEARNING</span></div>
-      </div>
-      <div class="visual reveal" aria-label="Profile portrait and Borz visual identity">
-        <div class="halo"></div>
-        <div class="portrait"><img src="images/profile.jpeg" alt="Amine Borz portrait"></div>
-        <div class="float-card float-one">BORZ / BUILD MODE</div>
-        <div class="float-card float-two">01 — LEARN BY DOING</div>
-      </div>
-      <div class="scroll-cue">SCROLL TO EXPLORE</div>
-    </section>
-
-    <section class="section" id="about">
-      <div class="wrap">
-        <div class="section-head reveal"><div><div class="section-kicker">01 / Profile</div><h2>More than a username.</h2></div><p class="section-note">A student journey built around curiosity, practice and steady progress.</p></div>
-        <div class="about-grid">
-          <article class="panel about-copy reveal">
-            <p>Hey, I'm <strong>Amine Borz</strong>, a <strong>Développement Digital student from Morocco</strong>. I'm learning how to design and build websites, write programs, work with databases and manage code with version control.</p>
-            <p>I believe the best way to learn is to practise. Every exercise, bug and personal project helps me understand technology a little better. This portfolio is where I collect that progress.</p>
-          </article>
-          <div class="panel terminal reveal" aria-label="Developer profile terminal">
-            <div><span class="prompt">borz@dev:~$</span> whoami</div><div><b>Amine Borz</b></div>
-            <div><span class="prompt">borz@dev:~$</span> path</div><div><b>Développement Digital</b></div>
-            <div><span class="prompt">borz@dev:~$</span> interests</div><div><b>Web · Code · Databases · Linux</b></div>
-            <div><span class="prompt">borz@dev:~$</span> philosophy</div><div><b>Learn → Build → Improve_</b></div>
-            <div class="comment"># Progress over perfection.</div>
-          </div>
-        </div>
-        <div class="focus-strip">
-          <div class="focus reveal"><small>FOCUS_01</small><strong>Build real projects</strong></div>
-          <div class="focus reveal"><small>FOCUS_02</small><strong>Strengthen fundamentals</strong></div>
-          <div class="focus reveal"><small>FOCUS_03</small><strong>Keep exploring technology</strong></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="skills">
-      <div class="wrap">
-        <div class="section-head reveal"><div><div class="section-kicker">02 / Toolkit</div><h2>My learning toolkit.</h2></div><p class="section-note">Technologies and tools I have studied or practised. I'm continuously improving these skills.</p></div>
-        <div class="skills-grid">
-          <div class="skill reveal"><div class="symbol">⌘</div><small>WEB STRUCTURE</small><strong>HTML</strong><em>Learning & practising</em></div>
-          <div class="skill reveal"><div class="symbol">◈</div><small>WEB DESIGN</small><strong>CSS · Bootstrap</strong><em>Learning & practising</em></div>
-          <div class="skill reveal"><div class="symbol">Py</div><small>PROGRAMMING</small><strong>Python</strong><em>Learning & practising</em></div>
-          <div class="skill reveal"><div class="symbol">₱</div><small>BACK-END BASICS</small><strong>PHP</strong><em>Learning & practising</em></div>
-          <div class="skill reveal"><div class="symbol">JS</div><small>WEB PROGRAMMING</small><strong>JavaScript</strong><em>Exploring</em></div>
-          <div class="skill reveal"><div class="symbol">▤</div><small>DATABASES</small><strong>SQL · MySQL</strong><em>Learning & practising</em></div>
-          <div class="skill reveal"><div class="symbol">⑂</div><small>VERSION CONTROL</small><strong>Git · GitHub · GitLab</strong><em>Learning & practising</em></div>
-          <div class="skill reveal"><div class="symbol">⌁</div><small>ENVIRONMENT</small><strong>VS Code · Linux</strong><em>Exploring</em></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="projects">
-      <div class="wrap">
-        <div class="section-head reveal"><div><div class="section-kicker">03 / Selected work</div><h2>Projects & practice.</h2></div><p class="section-note">A selection of repositories documenting what I'm learning and building.</p></div>
-        <div class="projects">
-          <article class="panel project reveal">
-            <div class="project-top"><span class="index">LAB_001</span><span class="project-mark">⌘</span></div>
-            <h3>BORZ Dev Desk</h3>
-            <p>A personal learning dashboard with an interactive practice checklist, progress meter and weekly focus inspired by my developer journey.</p>
-            <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div>
-            <a class="project-link" href="projects/borz-dev-desk/">TRY LIVE DEMO ↗</a>
-          </article>
-          <article class="panel project reveal">
-            <div class="project-top"><span class="index">LAB_002</span><span class="project-mark">▤</span></div>
-            <h3>SQL Practice Lab</h3>
-            <p>An interactive SQL exercise with a sample clients table, query challenges and instant syntax feedback for database practice.</p>
-            <div class="tags"><span class="tag">SQL</span><span class="tag">MySQL</span><span class="tag">JavaScript</span></div>
-            <a class="project-link" href="projects/sql-practice-lab/">TRY LIVE DEMO ↗</a>
-          </article>
-          <article class="panel project reveal">
-            <div class="project-top"><span class="index">LAB_003</span><span class="project-mark">◇</span></div>
-            <h3>Secure Check</h3>
-            <p>A beginner cybersecurity awareness tool that explains password-strength signals and runs entirely in the browser.</p>
-            <div class="tags"><span class="tag">JavaScript</span><span class="tag">Privacy</span><span class="tag">Security Basics</span></div>
-            <a class="project-link" href="projects/borz-secure-check/">TRY LIVE DEMO ↗</a>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="journey">
-      <div class="wrap">
-        <div class="section-head reveal"><div><div class="section-kicker">04 / Development path</div><h2>My journey so far.</h2></div><p class="section-note">A learning path, not a finished story. More skills and projects will be added as I progress.</p></div>
-        <div class="journey">
-          <article class="step reveal"><small>STAGE_01</small><h3>Learn the foundations</h3><p>Understand programming logic, HTML, CSS and the basics of building for the web.</p></article>
-          <article class="step reveal"><small>STAGE_02</small><h3>Work with data</h3><p>Practise Python, PHP, SQL and MySQL through exercises and coursework.</p></article>
-          <article class="step reveal"><small>STAGE_03</small><h3>Build & improve</h3><p>Create projects, use Git and GitHub, solve problems and keep learning new tools.</p></article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="contact">
-      <div class="wrap">
-        <div class="contact-box reveal">
-          <div><div class="section-kicker">05 / Connect</div><h2>Let's connect.</h2><p>Have an idea, feedback or a project to discuss? Visit my GitHub profile and follow what I'm building next.</p></div>
-          <a class="btn btn-primary" href="https://github.com/aminoxaminox444-art" target="_blank" rel="noopener noreferrer">FIND ME ON GITHUB ↗</a>
-        </div>
-      </div>
-    </section>
-  </main>
-
-
-  <button class="borz-ai-launch" id="borzAiLaunch" type="button" aria-expanded="false" aria-controls="borzAiPanel"><span class="borz-ai-dot"></span> CHAT WITH BORZ AI <span>↗</span></button>
-  <section class="borz-ai-panel" id="borzAiPanel" role="dialog" aria-label="Chat with BORZ AI" aria-modal="false">
-    <div class="borz-ai-head">
-      <div class="borz-ai-brand"><div class="borz-ai-avatar">B.</div><div><div class="borz-ai-name">BORZ AI</div><span class="borz-ai-status">● ONLINE ASSISTANT</span></div></div>
-      <div class="borz-ai-tools"><button class="borz-ai-tool" id="borzAiContactToggle" type="button">CONTACT</button><button class="borz-ai-tool" id="borzAiVoiceToggle" type="button" aria-pressed="false">VOICE OFF</button><button class="borz-ai-close" id="borzAiClose" type="button" aria-label="Close chat">×</button></div>
-    </div>
-    <div class="borz-ai-messages" id="borzAiMessages" aria-live="polite"><div class="borz-ai-msg bot">Hey! I'm BORZ AI. Ask me about Amine, his projects, skills, or anything you'd like to know. 👋</div></div>
-    <form class="borz-ai-contact" id="borzAiContactForm" hidden><strong>CONTACT AMINE</strong><input id="borzAiContactName" maxlength="100" placeholder="Your name" required><input id="borzAiContactEmail" type="email" maxlength="180" placeholder="Your email" required><textarea id="borzAiContactMessage" maxlength="2000" rows="4" placeholder="Tell Amine about your idea or project (min. 10 characters)" required></textarea><button class="borz-ai-send-contact" type="submit">SEND REQUEST</button><small>Your details will be shared with Amine only to respond to this request.</small></form>
-    <div class="borz-ai-note">AI-GENERATED ANSWERS · PLEASE DON'T SHARE PRIVATE INFORMATION</div>
-    <form class="borz-ai-form" id="borzAiForm"><input class="borz-ai-input" id="borzAiInput" type="text" maxlength="1200" placeholder="Ask me anything..." autocomplete="off" aria-label="Your message" required><button class="borz-ai-mic" id="borzAiMic" type="button" aria-label="Speak your message">🎙</button><button class="borz-ai-send" id="borzAiSend" type="submit" aria-label="Send message">➤</button></form>
-  </section>
-
-  <footer><div class="wrap footer-inner"><div>© <span id="year">2026</span> <strong>AMINE BORZ</strong></div><span class="footer-code">CODE WITH PURPOSE · LEARN EVERY DAY</span></div></footer>
-  <script>
-
-    // BORZ AI chat — connect this endpoint after deploying the Cloudflare Worker.
-    const BORZ_AI_ENDPOINT = "https://borz-ai.aminoxaminox444.workers.dev";
-    const aiLaunch = document.getElementById('borzAiLaunch');
-    const aiPanel = document.getElementById('borzAiPanel');
-    const aiClose = document.getElementById('borzAiClose');
-    const aiForm = document.getElementById('borzAiForm');
-    const aiInput = document.getElementById('borzAiInput');
-    const aiMessages = document.getElementById('borzAiMessages');
-    const aiSend = document.getElementById('borzAiSend');
-    const aiMic = document.getElementById('borzAiMic');
-    const aiVoiceToggle = document.getElementById('borzAiVoiceToggle');
-    const aiContactToggle = document.getElementById('borzAiContactToggle');
-    const aiContactForm = document.getElementById('borzAiContactForm');
-    const aiHistory = [];
-    let aiVoiceEnabled = false;
-    let aiRecognition = null;
-
-    function speakBorz(text) {
-      if (!aiVoiceEnabled || !('speechSynthesis' in window)) return;
-      window.speechSynthesis.cancel();
-      const utterance = new SpeechSynthesisUtterance(text.slice(0, 1800));
-      utterance.lang = /[\u0600-\u06FF]/.test(text) ? 'ar-MA' : 'en-US';
-      utterance.rate = 1;
-      window.speechSynthesis.speak(utterance);
-    }
-
-    aiVoiceToggle.addEventListener('click', () => {
-      aiVoiceEnabled = !aiVoiceEnabled;
-      aiVoiceToggle.textContent = aiVoiceEnabled ? 'VOICE ON' : 'VOICE OFF';
-      aiVoiceToggle.setAttribute('aria-pressed', String(aiVoiceEnabled));
-      if (!aiVoiceEnabled && 'speechSynthesis' in window) window.speechSynthesis.cancel();
-    });
-
-    aiContactToggle.addEventListener('click', () => {
-      aiContactForm.hidden = !aiContactForm.hidden;
-      if (!aiContactForm.hidden) document.getElementById('borzAiContactName').focus();
-    });
-
-    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-    if (SpeechRecognition) {
-      aiRecognition = new SpeechRecognition();
-      aiRecognition.interimResults = false;
-      aiRecognition.maxAlternatives = 1;
-      aiRecognition.lang = navigator.language || 'en-US';
-      aiRecognition.onresult = event => {
-        aiInput.value = event.results[0][0].transcript;
-        aiForm.requestSubmit();
-      };
-      aiRecognition.onerror = () => {
-        aiMic.classList.remove('listening');
-        addBorzMessage('Microphone issue. Check browser permission and try again.', 'bot', 'error');
-      };
-      aiRecognition.onend = () => aiMic.classList.remove('listening');
-      aiMic.addEventListener('click', () => {
-        try { aiRecognition.start(); aiMic.classList.add('listening'); } catch (_) {}
-      });
-    } else {
-      aiMic.disabled = true;
-      aiMic.title = 'Speech recognition is not supported in this browser.';
-    }
-
-    aiContactForm.addEventListener('submit', async event => {
-      event.preventDefault();
-      const submit = aiContactForm.querySelector('button[type="submit"]');
-      submit.disabled = true;
-      submit.textContent = 'SENDING...';
-      try {
-        const response = await fetch(BORZ_AI_ENDPOINT, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            action: 'contact',
-            name: document.getElementById('borzAiContactName').value,
-            email: document.getElementById('borzAiContactEmail').value,
-            message: document.getElementById('borzAiContactMessage').value
-          })
-        });
-        const data = await response.json();
-        if (!response.ok || !data.success) throw new Error(data.error || 'Could not send your request.');
-        addBorzMessage(data.reply || 'Your request has been received.', 'bot');
-        aiContactForm.reset();
-        aiContactForm.hidden = true;
-      } catch (error) {
-        addBorzMessage(error.message || 'Could not send your request.', 'bot', 'error');
-      } finally {
-        submit.disabled = false;
-        submit.textContent = 'SEND REQUEST';
-      }
-    });
-    function openBorzAi(open) {
-      aiPanel.classList.toggle('open', open);
-      aiLaunch.setAttribute('aria-expanded', String(open));
-      if (open) aiInput.focus();
-    }
-    function addBorzMessage(text, who, extraClass = '') {
-      const item = document.createElement('div');
-      item.className = 'borz-ai-msg ' + who + (extraClass ? ' ' + extraClass : '');
-      item.textContent = text;
-      aiMessages.appendChild(item);
-      aiMessages.scrollTop = aiMessages.scrollHeight;
-      return item;
-    }
-    aiLaunch.addEventListener('click', () => openBorzAi(!aiPanel.classList.contains('open')));
-    aiClose.addEventListener('click', () => openBorzAi(false));
-    aiForm.addEventListener('submit', async event => {
-      event.preventDefault();
-      const message = aiInput.value.trim();
-      if (!message || aiSend.disabled) return;
-      aiInput.value = '';
-      addBorzMessage(message, 'user');
-      aiHistory.push({ role: 'user', text: message });
-      aiSend.disabled = true;
-      const typing = addBorzMessage('BORZ AI is thinking…', 'bot');
-      try {
-        if (BORZ_AI_ENDPOINT.includes('YOUR-WORKER-NAME')) {
-          throw new Error('The AI connection is not configured yet. The chat interface is ready; the secure AI service still needs to be connected.');
-        }
-        const response = await fetch(BORZ_AI_ENDPOINT, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ messages: aiHistory })
-        });
-        const data = await response.json();
-        if (!response.ok || !data.reply) throw new Error(data.error || 'The AI service could not reply.');
-        typing.remove();
-        addBorzMessage(data.reply, 'bot');
-        speakBorz(data.reply);
-        aiHistory.push({ role: 'model', text: data.reply });
-        if (aiHistory.length > 12) aiHistory.splice(0, aiHistory.length - 12);
-      } catch (error) {
-        typing.remove();
-        addBorzMessage(error.message || 'Connection error. Please try again.', 'bot', 'error');
-        aiHistory.pop();
-      } finally {
-        aiSend.disabled = false;
-        aiInput.focus();
-      }
-    });
-
-    const menuButton = document.querySelector('.menu-toggle');
-    const navLinks = document.querySelector('.navlinks');
-    menuButton.addEventListener('click', () => {
-      const isOpen = navLinks.classList.toggle('open');
-      menuButton.setAttribute('aria-expanded', String(isOpen));
-      menuButton.textContent = isOpen ? 'CLOSE' : 'MENU';
-    });
-    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
-      navLinks.classList.remove('open');
-      menuButton.setAttribute('aria-expanded', 'false');
-      menuButton.textContent = 'MENU';
-    }));
-    document.getElementById('year').textContent = new Date().getFullYear();
-    // Interactive 3D portrait tilt: follows the pointer and smoothly resets.
-    const portrait = document.querySelector('.portrait');
-    const visual = document.querySelector('.visual');
-    const canTilt = window.matchMedia('(hover: hover) and (pointer: fine)').matches
-      && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (portrait && visual && canTilt) {
-      visual.addEventListener('pointermove', event => {
-        const rect = portrait.getBoundingClientRect();
-        const x = (event.clientX - (rect.left + rect.width / 2)) / (rect.width / 2);
-        const y = (event.clientY - (rect.top + rect.height / 2)) / (rect.height / 2);
-        const rotateY = Math.max(-1, Math.min(1, x)) * 13;
-        const rotateX = Math.max(-1, Math.min(1, y)) * -11;
-        portrait.style.transform = `perspective(1100px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.035)`;
-        portrait.classList.add('is-tilting');
-      });
-      visual.addEventListener('pointerleave', () => {
-        portrait.style.transform = 'perspective(1100px) rotateX(0deg) rotateY(0deg) scale(1)';
-        portrait.classList.remove('is-tilting');
-      });
-    }
-    const observer = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          observer.unobserve(entry.target);
-        }
-      });
-    }, {threshold: 0.12});
-    document.querySelectorAll('.reveal').forEach(element => observer.observe(element));
-  </script>
-</body>
-</html>
+<header><nav class="nav wrap" aria-label="Main navigation"><a class="logo" href="#home">BORZ<b>.</b></a><button class="menu" id="menu" aria-expanded="false" aria-controls="links">MENU</button><div class="navlinks" id="links"><a href="#about">About</a><a href="#skills">Toolkit</a><a href="#projects">Projects</a><a href="#journey">Journey</a><a href="#contact">Contact</a></div><span class="nav-meta"><i></i>LEARNING / BUILDING / GROWING</span></nav></header>
+<main>
+<section class="hero wrap" id="home"><div class="reveal"><div class="eyebrow">Digital development · Morocco</div><h1><span class="ghost">AMINE</span><span class="name">BORZ<em>.</em></span></h1><p class="intro"><strong>Digital Development student</strong> focused on learning by building. I explore web development, programming and databases, turning coursework and ideas into practical projects — one iteration at a time.</p><div class="actions"><a class="btn primary" href="#projects">EXPLORE SELECTED WORK ↗</a><a class="btn" href="https://github.com/aminoxaminox444-art" target="_blank" rel="noopener noreferrer">GITHUB PROFILE ↗</a></div><div class="hero-foot"><span>BASED IN MOROCCO</span><span>STUDENT DEVELOPER</span><span>OPEN TO LEARNING</span></div></div>
+<div class="portrait-stage reveal"><div class="orbit"></div><div class="portrait-frame"><img src="images/profile.jpeg" alt="Portrait of Amine Borz" fetchpriority="high"></div><div class="portrait-label"><b>AMINE BORZ</b><small>DEVELOPMENT / IN PROGRESS</small></div><div class="portrait-index">PERSONAL PORTFOLIO — 2026</div></div><div class="side-note">SCROLL TO EXPLORE ↓</div></section>
+<section class="section" id="about"><div class="wrap"><div class="section-head reveal"><div><div class="section-no">01 / THE PERSON</div><h2>Built through curiosity.</h2></div><p class="section-note">A developer in progress — grounded in fundamentals, motivated by practice, and always looking for the next thing to understand.</p></div><div class="about-grid"><article class="panel about-copy reveal"><p>I'm <strong>Amine Borz</strong>, a <strong>Développement Digital student in Morocco</strong>. My learning covers front-end foundations, programming logic, databases and the tools used to build and manage software.</p><p>I don't present learning as expertise. I prefer to show what I've practised, what I've built and how I'm improving. This portfolio is a living record of that process.</p></article><div class="panel terminal reveal"><div><span class="prompt">amine@borz:~$</span> whoami</div><div><b>Amine Borz</b></div><div><span class="prompt">amine@borz:~$</span> currently_learning</div><div><b>Web · Python · PHP · SQL</b></div><div><span class="prompt">amine@borz:~$</span> mindset</div><div><b>Understand → Practise → Improve</b></div><div class="comment"># Consistency beats shortcuts.</div></div></div><div class="focus-grid"><div class="focus reveal"><small>FOCUS_01</small><strong>Strong fundamentals</strong></div><div class="focus reveal"><small>FOCUS_02</small><strong>Useful real-world projects</strong></div><div class="focus reveal"><small>FOCUS_03</small><strong>Continuous improvement</strong></div></div></div></section>
+<section class="section" id="skills"><div class="wrap"><div class="section-head reveal"><div><div class="section-no">02 / TOOLKIT</div><h2>Tools I work with.</h2></div><p class="section-note">A transparent snapshot of technologies and tools studied or practised so far. The toolkit grows with every project.</p></div><div class="skills"><div class="skill reveal"><small>01 / STRUCTURE</small><b>HTML</b><span>Learning & practising</span></div><div class="skill reveal"><small>02 / PRESENTATION</small><b>CSS · Bootstrap</b><span>Learning & practising</span></div><div class="skill reveal"><small>03 / PROGRAMMING</small><b>Python</b><span>Learning & practising</span></div><div class="skill reveal"><small>04 / BACK END</small><b>PHP</b><span>Learning & practising</span></div><div class="skill reveal"><small>05 / WEB LOGIC</small><b>JavaScript</b><span>Practising fundamentals</span></div><div class="skill reveal"><small>06 / DATA</small><b>SQL · MySQL</b><span>Learning & practising</span></div><div class="skill reveal"><small>07 / VERSIONING</small><b>Git · GitHub · GitLab</b><span>Learning & practising</span></div><div class="skill reveal"><small>08 / WORKSPACE</small><b>VS Code · Linux</b><span>Using & exploring</span></div></div></div></section>
+<section class="section" id="projects"><div class="wrap"><div class="section-head reveal"><div><div class="section-no">03 / SELECTED WORK</div><h2>Small builds. Real progress.</h2></div><p class="section-note">A few practical experiments and learning tools. Each project is an opportunity to solve a problem and improve the craft.</p></div><div class="projects">
+<article class="panel project reveal"><div class="project-head"><span>PROJECT / 001</span><span class="project-icon">⌘</span></div><h3>BORZ Dev Desk</h3><p>A personal learning dashboard with an interactive practice checklist, progress meter and weekly focus for my developer journey.</p><div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div><a class="project-link" href="projects/borz-dev-desk/">OPEN LIVE DEMO ↗</a></article>
+<article class="panel project reveal"><div class="project-head"><span>PROJECT / 002</span><span class="project-icon">▤</span></div><h3>SQL Practice Lab</h3><p>An interactive SQL exercise with sample data, query challenges and instant syntax feedback for database practice.</p><div class="tags"><span class="tag">SQL</span><span class="tag">MySQL</span><span class="tag">JavaScript</span></div><a class="project-link" href="projects/sql-practice-lab/">OPEN LIVE DEMO ↗</a></article>
+<article class="panel project reveal"><div class="project-head"><span>PROJECT / 003</span><span class="project-icon">◇</span></div><h3>Secure Check</h3><p>A beginner-friendly cybersecurity awareness tool that explains password-strength signals and runs locally in the browser.</p><div class="tags"><span class="tag">JavaScript</span><span class="tag">Privacy</span><span class="tag">Security basics</span></div><a class="project-link" href="projects/borz-secure-check/">OPEN LIVE DEMO ↗</a></article>
+</div></div></section>
+<section class="section" id="journey"><div class="wrap"><div class="section-head reveal"><div><div class="section-no">04 / THE PROCESS</div><h2>Progress, not perfection.</h2></div><p class="section-note">The path so far — and a reminder that the most important part is continuing to build.</p></div><div class="path"><article class="path-card reveal"><small>STAGE 01</small><h3>Learn the foundations</h3><p>Programming logic, HTML, CSS and the essential building blocks of the web.</p></article><article class="path-card reveal"><small>STAGE 02</small><h3>Understand the backend</h3><p>Practise Python, PHP, SQL and MySQL through coursework and exercises.</p></article><article class="path-card reveal"><small>STAGE 03</small><h3>Build and refine</h3><p>Create useful projects, use version control, debug and keep expanding the toolkit.</p></article></div></div></section>
+<section class="section" id="contact"><div class="wrap"><div class="contact reveal"><div><div class="section-no">05 / SAY HELLO</div><h2>Let's build something.</h2><p>Have feedback, an idea or a project to discuss? Find me on GitHub or connect professionally on LinkedIn.</p></div><div class="contact-links"><a class="btn primary" href="https://github.com/aminoxaminox444-art" target="_blank" rel="noopener noreferrer">GITHUB ↗</a><a class="btn" href="https://www.linkedin.com/in/amine-rebzat-108735393/" target="_blank" rel="noopener noreferrer">LINKEDIN ↗</a></div></div></div></section>
+</main>
+<button class="ai-launch" id="aiLaunch" type="button" aria-expanded="false" aria-controls="aiPanel"><span class="ai-dot"></span> CHAT WITH BORZ AI ↗</button>
+<section class="ai-panel" id="aiPanel" role="dialog" aria-label="Chat with BORZ AI" aria-modal="false"><div class="ai-head"><div><div class="ai-title">BORZ AI</div><span class="ai-status">● ONLINE ASSISTANT</span></div><div class="ai-tools"><button id="aiContactToggle" type="button">CONTACT</button><button id="aiVoiceToggle" type="button" aria-pressed="false">VOICE OFF</button><button class="ai-close" id="aiClose" type="button" aria-label="Close chat">×</button></div></div><div class="ai-messages" id="aiMessages" aria-live="polite"><div class="ai-msg bot">Hey! I'm BORZ AI. Ask me about Amine, his projects, skills or learning journey. 👋</div></div><form class="ai-contact" id="aiContactForm" hidden><strong>CONTACT AMINE</strong><input id="contactName" maxlength="100" placeholder="Your name" required><input id="contactEmail" type="email" maxlength="180" placeholder="Your email" required><textarea id="contactMessage" maxlength="2000" rows="3" placeholder="Tell Amine about your idea or project" required></textarea><button type="submit">SEND REQUEST</button><small>Your details are used only to respond to this request.</small></form><div class="ai-note">AI-GENERATED ANSWERS · DON'T SHARE PRIVATE INFORMATION</div><form class="ai-form" id="aiForm"><input class="ai-input" id="aiInput" maxlength="1200" placeholder="Ask me anything..." autocomplete="off" aria-label="Your message" required><button class="ai-mic" id="aiMic" type="button" aria-label="Speak your message">🎙</button><button class="ai-send" id="aiSend" type="submit" aria-label="Send">➤</button></form></section>
+<footer><div class="wrap footer-inner"><span>© <b id="year">2026</b> AMINE BORZ</span><span class="footer-meta">MADE WITH CURIOSITY · MOROCCO</span></div></footer>
+<script>
+const BORZ_AI_ENDPOINT="https://borz-ai.aminoxaminox444.workers.dev";
+const $=id=>document.getElementById(id),launch=$("aiLaunch"),panel=$("aiPanel"),form=$("aiForm"),input=$("aiInput"),messages=$("aiMessages"),send=$("aiSend"),history=[];let voice=false,recognition=null;
+function addMessage(text,who,extra=""){const el=document.createElement("div");el.className="ai-msg "+who+(extra?" "+extra:"");el.textContent=text;messages.appendChild(el);messages.scrollTop=messages.scrollHeight;return el}
+function openChat(open){panel.classList.toggle("open",open);launch.setAttribute("aria-expanded",String(open));if(open)input.focus()}
+$("aiClose").addEventListener("click",()=>openChat(false));launch.addEventListener("click",()=>openChat(!panel.classList.contains("open")));
+$("aiVoiceToggle").addEventListener("click",()=>{voice=!voice;$("aiVoiceToggle").textContent=voice?"VOICE ON":"VOICE OFF";$("aiVoiceToggle").setAttribute("aria-pressed",String(voice));if(!voice&&"speechSynthesis"in window)speechSynthesis.cancel()});
+function speak(text){if(!voice||!("speechSynthesis"in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text.slice(0,1800));u.lang=/[\u0600-\u06FF]/.test(text)?"ar-MA":"en-US";speechSynthesis.speak(u)}
+$("aiContactToggle").addEventListener("click",()=>{$("aiContactForm").hidden=!$("aiContactForm").hidden;if(!$("aiContactForm").hidden)$("contactName").focus()});
+$("aiContactForm").addEventListener("submit",async e=>{e.preventDefault();const b=$("aiContactForm").querySelector("button");b.disabled=true;b.textContent="SENDING...";try{const r=await fetch(BORZ_AI_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"contact",name:$("contactName").value,email:$("contactEmail").value,message:$("contactMessage").value})});const d=await r.json();if(!r.ok||!d.success)throw Error(d.error||"Could not send request.");addMessage(d.reply||"Your request has been received.","bot");$("aiContactForm").reset();$("aiContactForm").hidden=true}catch(err){addMessage(err.message||"Connection error.","bot","error")}finally{b.disabled=false;b.textContent="SEND REQUEST"}});
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(SR){recognition=new SR();recognition.interimResults=false;recognition.maxAlternatives=1;recognition.lang=navigator.language||"en-US";recognition.onresult=e=>{input.value=e.results[0][0].transcript;form.requestSubmit()};recognition.onerror=()=>addMessage("Microphone issue. Check browser permission and try again.","bot","error");$("aiMic").addEventListener("click",()=>{try{recognition.start()}catch(_){}})}else $("aiMic").disabled=true;
+form.addEventListener("submit",async e=>{e.preventDefault();const message=input.value.trim();if(!message||send.disabled)return;input.value="";addMessage(message,"user");history.push({role:"user",text:message});send.disabled=true;const typing=addMessage("BORZ AI is thinking…","bot");try{const r=await fetch(BORZ_AI_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({messages:history})});const d=await r.json();if(!r.ok||!d.reply)throw Error(d.error||"The AI service could not reply.");typing.remove();addMessage(d.reply,"bot");speak(d.reply);history.push({role:"model",text:d.reply});if(history.length>12)history.splice(0,history.length-12)}catch(err){typing.remove();addMessage(err.message||"Connection error. Please try again.","bot","error");history.pop()}finally{send.disabled=false;input.focus()}});
+$("menu").addEventListener("click",()=>{const open=$("links").classList.toggle("open");$("menu").setAttribute("aria-expanded",String(open));$("menu").textContent=open?"CLOSE":"MENU"});document.querySelectorAll("#links a").forEach(a=>a.addEventListener("click",()=>{$("links").classList.remove("open");$("menu").setAttribute("aria-expanded","false");$("menu").textContent="MENU"}));$("year").textContent=new Date().getFullYear();
+const reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;const frame=document.querySelector(".portrait-frame"),stage=document.querySelector(".portrait-stage");if(frame&&stage&&!reduce&&window.matchMedia("(hover:hover) and (pointer:fine)").matches){stage.addEventListener("pointermove",e=>{const r=stage.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;frame.style.transform="rotate(0deg) rotateY("+(x*8)+"deg) rotateX("+(-y*7)+"deg)"});stage.addEventListener("pointerleave",()=>frame.style.transform="rotate(2deg)")}
+if("IntersectionObserver"in window&&!reduce){const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add("visible");observer.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll(".reveal").forEach(el=>observer.observe(el))}else document.querySelectorAll(".reveal").forEach(el=>el.classList.add("visible"));
+</script>
+</body></html>
