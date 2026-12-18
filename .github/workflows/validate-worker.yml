@@ -9,6 +9,7 @@ on:
   push:
     branches:
       - "security/borz-worker-hardening"
+      - "main"
     paths:
       - "workers/borz-ai-worker.js"
       - "workers/borz-ai-worker.test.mjs"
