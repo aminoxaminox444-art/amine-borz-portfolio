@@ -27,7 +27,7 @@ const env = (extra = {}) => ({
 const request = (body, extra = {}) => new Request(URL, {
   method: extra.method || "POST",
   headers: { Origin: ORIGIN, "Content-Type": "application/json", ...(extra.headers || {}) },
-  body: extra.rawBody ?? JSON.stringify(body ?? {})
+  body: ["GET", "HEAD"].includes(extra.method || "POST") ? undefined : (extra.rawBody ?? JSON.stringify(body ?? {}))
 });
 
 test("OPTIONS preflight", async () => {
