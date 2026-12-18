@@ -32,3 +32,51 @@ jobs:
         run: node --check workers/borz-ai-worker.js
       - name: Run Worker request tests
         run: node --test workers/borz-ai-worker.test.mjs
+
+  live-smoke:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Check production Worker HTTP gates
+        run: |
+          node --input-type=module <<'NODE'
+          import assert from "node:assert/strict";
+
+          const endpoint = "https://borz-ai.aminoxaminox444.workers.dev";
+          const origin = "https://aminoxaminox444-art.github.io";
+
+          const preflight = await fetch(endpoint, {
+            method: "OPTIONS",
+            headers: {
+              Origin: origin,
+              "Access-Control-Request-Method": "POST",
+              "Access-Control-Request-Headers": "content-type,authorization"
+            }
+          });
+          assert.equal(preflight.status, 204, "CORS preflight must return 204");
+          assert.equal(preflight.headers.get("access-control-allow-origin"), origin);
+          console.log("PASS: production CORS preflight");
+
+          const rejectedOrigin = await fetch(endpoint, {
+            method: "POST",
+            headers: {
+              Origin: "https://invalid.example",
+              "Content-Type": "application/json"
+            },
+            body: "{}"
+          });
+          assert.equal(rejectedOrigin.status, 403, "Unapproved origins must be rejected");
+          console.log("PASS: production rejects unapproved origins");
+
+          const wrongMethod = await fetch(endpoint, {
+            method: "GET",
+            headers: { Origin: origin }
+          });
+          assert.equal(wrongMethod.status, 405, "GET must be rejected");
+          console.log("PASS: production rejects unsupported methods");
+          NODE
