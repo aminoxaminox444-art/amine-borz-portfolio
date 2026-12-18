@@ -37,6 +37,36 @@ header{position:sticky;top:0;z-index:20;background:rgba(16,16,15,.88);backdrop-f
 .orbit,.portrait-label,.portrait-index{display:none!important}
 @media(max-width:680px){.portrait-stage{min-height:0;padding:24px 0 8px}.portrait-frame{width:min(280px,78%);aspect-ratio:4/5}.portrait-caption{width:min(280px,78%);font-size:8px}}
 
+
+/* BORZ visual refresh — restrained crimson, sharper typography, stronger hierarchy */
+:root{--bg:#0b0b0c;--panel:#141416;--panel2:#1b1b1e;--ink:#f7f7f5;--muted:#b5b5b8;--dim:#77777d;--line:rgba(247,247,245,.12);--accent:#d9363e;--accent2:#ff666d}
+body:before{background:radial-gradient(ellipse at 82% 15%,rgba(217,54,62,.13),transparent 32%),linear-gradient(rgba(255,255,255,.014) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.014) 1px,transparent 1px);background-size:auto,64px 64px,64px 64px}
+header{background:rgba(11,11,12,.9)}
+.logo{letter-spacing:.2em}
+.logo b,.eyebrow,.section-no,.project-head,.project-link{color:var(--accent2)}
+.hero{min-height:720px}
+.hero h1{font-size:clamp(76px,10vw,132px);letter-spacing:-.095em}
+.hero h1 .ghost{-webkit-text-stroke:1px rgba(247,247,245,.48)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary:hover{background:#ef4c54}
+.portrait-frame{width:min(370px,84%);border-radius:2px;border:1px solid rgba(255,255,255,.18);box-shadow:18px 18px 0 rgba(217,54,62,.12),0 28px 75px rgba(0,0,0,.5)}
+.portrait-frame img{filter:saturate(.72) contrast(1.08)}
+.portrait-caption span:last-child{color:var(--accent2)}
+.panel{background:linear-gradient(145deg,#171719,#111113)}
+.skill{background:#141416}
+.skill:hover,.project:hover{border-color:rgba(255,102,109,.7);background:#1a1517}
+.project{background:linear-gradient(155deg,#171719,#111113)}
+.project:before{content:"";position:absolute;left:0;top:0;width:2px;height:0;background:var(--accent);transition:height .25s}
+.project:hover:before{height:100%}
+.path-card{border-top-color:var(--accent);background:linear-gradient(180deg,rgba(217,54,62,.09),transparent)}
+.contact{background:linear-gradient(110deg,#211416,#141416);border-color:rgba(217,54,62,.42)}
+.ai-launch{border-color:rgba(217,54,62,.7);background:#211416}
+.ai-dot{background:#ff666d;box-shadow:0 0 10px #ff666d}
+.ai-panel{border-color:rgba(217,54,62,.45)}
+.ai-msg.user{background:#8d252c}
+.ai-send,.ai-contact button{background:var(--accent);color:white}
+@media(max-width:680px){.hero{min-height:0}.hero h1{font-size:clamp(68px,17vw,100px)}.portrait-frame{box-shadow:10px 10px 0 rgba(217,54,62,.12),0 22px 55px rgba(0,0,0,.42)}}
+
 </style>
 </head>
 <body>
