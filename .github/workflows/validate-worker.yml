@@ -4,19 +4,21 @@ on:
   pull_request:
     paths:
       - "workers/borz-ai-worker.js"
+      - "workers/borz-ai-worker.test.mjs"
       - ".github/workflows/validate-worker.yml"
   push:
     branches:
       - "security/borz-worker-hardening"
     paths:
       - "workers/borz-ai-worker.js"
+      - "workers/borz-ai-worker.test.mjs"
       - ".github/workflows/validate-worker.yml"
 
 permissions:
   contents: read
 
 jobs:
-  syntax:
+  test:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -27,3 +29,5 @@ jobs:
           node-version: "22"
       - name: Check Worker JavaScript syntax
         run: node --check workers/borz-ai-worker.js
+      - name: Run Worker request tests
+        run: node --test workers/borz-ai-worker.test.mjs
