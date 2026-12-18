@@ -27,13 +27,12 @@ After deployment, open the portfolio's `admin.html` page and enter the admin tok
 The Worker now has a native Cloudflare Rate Limiting binding configured in `wrangler.jsonc`:
 - Binding: `BORZ_API_LIMITER`
 - Threshold: 10 requests per 60 seconds per client IP.
-- Applied to API requests before Origin validation; CORS preflight requests are exempt.
+- Applied after Origin and HTTP method validation; CORS preflight requests are exempt.
 - Requests over the threshold receive HTTP 429 with a short retry hint.
 
 Cloudflare documents this binding as approximate and independently counted per Cloudflare location. It is useful abuse friction, not a strict global quota. A strict globally coordinated limit would require a Durable Object. The endpoint is currently exposed on `workers.dev`; a zone-level WAF rate-limiting rule is not the mechanism to rely on for that hostname.
 
 The binding is configured in the proposed GitHub branch only. It becomes active on the deployed Worker only after the change is merged and deployed. Confirm the deployment includes `BORZ_API_LIMITER` before considering protection active.
-
 
 ## Important hardening
 
