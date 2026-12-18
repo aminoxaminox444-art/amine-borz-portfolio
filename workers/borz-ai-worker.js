@@ -28,7 +28,57 @@ For sensitive or external actions, clearly ask for confirmation and explain what
 `;
 
 function json(data, status = 200, headers = {}) {
-  return Response.json(data, { status, headers });
+  return Response.json(data, {
+    status,
+    headers: {
+      "X-Content-Type-Options": "nosniff",
+      "Cache-Control": "no-store",
+      ...headers
+    }
+  });
+}
+
+const MAX_BODY_BYTES = 24000;
+const MAX_MESSAGES = 12;
+const MAX_MESSAGE_CHARS = 3000;
+const MAX_TOTAL_MESSAGE_CHARS = 12000;
+
+function validateChatMessages(input) {
+  if (!Array.isArray(input) || input.length < 1 || input.length > MAX_MESSAGES) {
+    return { error: "Send between 1 and 12 messages." };
+  }
+
+  let total = 0;
+  const messages = [];
+
+  for (const item of input) {
+    if (
+      !item ||
+      typeof item !== "object" ||
+      !["user", "model"].includes(item.role) ||
+      typeof item.text !== "string" ||
+      !item.text.trim() ||
+      item.text.length > MAX_MESSAGE_CHARS
+    ) {
+      return { error: "A message has an invalid role or text length." };
+    }
+
+    total += item.text.length;
+    if (total > MAX_TOTAL_MESSAGE_CHARS) {
+      return { error: "The conversation is too long. Please start a new chat." };
+    }
+
+    messages.push({
+      role: item.role,
+      parts: [{ text: item.text.trim() }]
+    });
+  }
+
+  if (messages[messages.length - 1].role !== "user") {
+    return { error: "The last message must be from the user." };
+  }
+
+  return { messages };
 }
 
 function isAdminAuthorized(request, env) {
@@ -142,7 +192,10 @@ export default {
     if (request.method === "OPTIONS") {
       return new Response(null, {
         status: 204,
-        headers: cors
+        headers: {
+          ...cors,
+          "X-Content-Type-Options": "nosniff"
+        }
       });
     }
 
@@ -158,15 +211,45 @@ export default {
       return json({ error: "Use POST." }, 405, cors);
     }
 
-    try {
-      const rawBody = await request.text();
+    // Approximate per-IP limit: 10 API requests per 60 seconds per Cloudflare location.
+    // This is not a strict global counter; the binding must be configured at deploy time.
+    if (!env.BORZ_API_LIMITER) {
+      return json({ error: "API rate limiting is not configured." }, 503, cors);
+    }
 
-      if (rawBody.length > 64000) {
+    const clientIp = request.headers.get("CF-Connecting-IP") || "unknown";
+    const rate = await env.BORZ_API_LIMITER.limit({ key: clientIp });
+    if (!rate.success) {
+      return json({ error: "Too many requests. Please wait a minute and try again." }, 429, {
+        ...cors,
+        "Retry-After": "60"
+      });
+    }
+
+    try {
+      const contentType = request.headers.get("Content-Type") || "";
+      if (!contentType.toLowerCase().includes("application/json")) {
+        return json({ error: "Content-Type must be application/json." }, 415, cors);
+      }
+
+      const declaredLength = Number(request.headers.get("Content-Length") || 0);
+      if (declaredLength > MAX_BODY_BYTES) {
         await logSecurityEvent(env, request, "request_too_large", "", 413);
         return json({ error: "Request body is too large." }, 413, cors);
       }
 
-      const body = JSON.parse(rawBody);
+      const rawBody = await request.text();
+      if (new TextEncoder().encode(rawBody).byteLength > MAX_BODY_BYTES) {
+        await logSecurityEvent(env, request, "request_too_large", "", 413);
+        return json({ error: "Request body is too large." }, 413, cors);
+      }
+
+      let body;
+      try {
+        body = JSON.parse(rawBody);
+      } catch {
+        return json({ error: "Request body must contain valid JSON." }, 400, cors);
+      }
 
       if (!body || typeof body !== "object" || Array.isArray(body)) {
         await logSecurityEvent(env, request, "invalid_request_body", "", 400);
@@ -175,14 +258,25 @@ export default {
 
       // CONTACT FORM
       if (body.action === "contact") {
-        const name = String(body.name || "").trim().slice(0, 100);
-        const email = String(body.email || "").trim().slice(0, 180);
-        const message = String(body.message || "").trim().slice(0, 2000);
+        if (
+          typeof body.name !== "string" ||
+          typeof body.email !== "string" ||
+          typeof body.message !== "string"
+        ) {
+          return json({ error: "Name, email and message must be text." }, 400, cors);
+        }
+
+        const name = body.name.trim();
+        const email = body.email.trim();
+        const message = body.message.trim();
 
         if (
           !name ||
+          name.length > 100 ||
+          email.length > 180 ||
           !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
-          message.length < 10
+          message.length < 10 ||
+          message.length > 2000
         ) {
           return json({
             error: "Please enter your name, a valid email, and a message of at least 10 characters."
@@ -305,6 +399,11 @@ export default {
         }
       }
 
+      // Reject unknown actions instead of silently treating them as AI chat.
+      if (body.action !== undefined && body.action !== "chat") {
+        return json({ error: "Unknown action." }, 400, cors);
+      }
+
       // AI CHAT
       if (!env.GEMINI_API_KEY) {
         return json({
@@ -312,27 +411,11 @@ export default {
         }, 503, cors);
       }
 
-      const messages = Array.isArray(body.messages)
-        ? body.messages.slice(-12)
-        : [];
-
-      const cleanMessages = messages
-        .filter(m =>
-          m &&
-          ["user", "model"].includes(m.role) &&
-          typeof m.text === "string"
-        )
-        .map(m => ({
-          role: m.role,
-          parts: [{ text: m.text.slice(0, 4000) }]
-        }));
-
-      if (
-        !cleanMessages.length ||
-        cleanMessages[cleanMessages.length - 1].role !== "user"
-      ) {
-        return json({ error: "Please send a message." }, 400, cors);
+      const validation = validateChatMessages(body.messages);
+      if (validation.error) {
+        return json({ error: validation.error }, 400, cors);
       }
+      const cleanMessages = validation.messages;
 
       const lastUserText =
         cleanMessages[cleanMessages.length - 1].parts[0].text;
@@ -432,7 +515,7 @@ export default {
       });
       return json({
         error: "Something went wrong. Please try again."
-      }, 400, cors);
+      }, 500, cors);
     }
   }
 };
