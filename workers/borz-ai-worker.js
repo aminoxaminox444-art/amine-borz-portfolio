@@ -199,6 +199,19 @@ export default {
       });
     }
 
+    // Approximate per-IP limit: 10 API requests per 60 seconds per Cloudflare location.
+    // Cloudflare's Rate Limiting binding is not a strict global counter.
+    if (env.BORZ_API_LIMITER) {
+      const clientIp = request.headers.get("CF-Connecting-IP") || "unknown";
+      const rate = await env.BORZ_API_LIMITER.limit({ key: clientIp });
+      if (!rate.success) {
+        return json({ error: "Too many requests. Please wait a minute and try again." }, 429, {
+          ...cors,
+          "Retry-After": "60"
+        });
+      }
+    }
+
     if (origin !== ALLOWED_ORIGIN) {
       await logSecurityEvent(env, request, "rejected_origin", "", 403, {
         origin: origin || "missing"
