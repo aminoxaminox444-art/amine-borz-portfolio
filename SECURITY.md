@@ -8,19 +8,13 @@ Recorded fields are limited to timestamp, Cloudflare client IP, User-Agent, Clou
 
 An IP address is not a verified real-world identity. VPNs, proxies, mobile carrier NAT, and shared networks can make attribution inaccurate. Use the records as security clues, not proof of who operated a device.
 
-## Required setup after merging
+## Deployment status — 2026-12-18
 
-Run these commands from the repository root. They change the Cloudflare Worker/D1 service, not just GitHub:
+The security-hardened Worker from `main` is deployed to Cloudflare at 100% traffic. Its production bindings include the native rate limiter, the existing D1 database, and the existing secret bindings. The D1 schema in `workers/contact-schema.sql` has been applied; both `contact_requests` and `security_events` tables are present.
 
-```powershell
-npx wrangler d1 execute borz-ai-contacts --remote --file=workers/contact-schema.sql
-npx wrangler secret put BORZ_ADMIN_TOKEN
-npx wrangler deploy
-```
+The secret values are intentionally not readable through this workflow. Confirm that `GEMINI_API_KEY` is still valid in Cloudflare and that `BORZ_ADMIN_TOKEN` is a long random value of at least 32 bytes. Rotate the admin token in Cloudflare if its strength is unknown; never place either secret in GitHub source, chat, or the public website.
 
-When prompted for `BORZ_ADMIN_TOKEN`, enter a new long random secret (at least 32 random bytes). Do not put it in a source file, GitHub, chat, or the public website. Keep it in a password manager. The Worker already expects `GEMINI_API_KEY` as a Cloudflare secret too; do not put that key in the repository.
-
-After deployment, open the portfolio's `admin.html` page and enter the admin token. Use **Security Log** to review events.
+The GitHub Actions workflow runs syntax checks and mocked Worker request tests. On pushes to `main`, it also runs live HTTP smoke checks for the production CORS preflight, rejection of unapproved origins, and rejection of unsupported methods. These smoke checks do not send a paid Gemini request or create a contact record.
 
 ## Cloudflare rate limiting
 
