@@ -199,19 +199,6 @@ export default {
       });
     }
 
-    // Approximate per-IP limit: 10 API requests per 60 seconds per Cloudflare location.
-    // Cloudflare's Rate Limiting binding is not a strict global counter.
-    if (env.BORZ_API_LIMITER) {
-      const clientIp = request.headers.get("CF-Connecting-IP") || "unknown";
-      const rate = await env.BORZ_API_LIMITER.limit({ key: clientIp });
-      if (!rate.success) {
-        return json({ error: "Too many requests. Please wait a minute and try again." }, 429, {
-          ...cors,
-          "Retry-After": "60"
-        });
-      }
-    }
-
     if (origin !== ALLOWED_ORIGIN) {
       await logSecurityEvent(env, request, "rejected_origin", "", 403, {
         origin: origin || "missing"
@@ -222,6 +209,21 @@ export default {
     if (request.method !== "POST") {
       await logSecurityEvent(env, request, "rejected_method", "", 405);
       return json({ error: "Use POST." }, 405, cors);
+    }
+
+    // Approximate per-IP limit: 10 API requests per 60 seconds per Cloudflare location.
+    // This is not a strict global counter; the binding must be configured at deploy time.
+    if (!env.BORZ_API_LIMITER) {
+      return json({ error: "API rate limiting is not configured." }, 503, cors);
+    }
+
+    const clientIp = request.headers.get("CF-Connecting-IP") || "unknown";
+    const rate = await env.BORZ_API_LIMITER.limit({ key: clientIp });
+    if (!rate.success) {
+      return json({ error: "Too many requests. Please wait a minute and try again." }, 429, {
+        ...cors,
+        "Retry-After": "60"
+      });
     }
 
     try {
