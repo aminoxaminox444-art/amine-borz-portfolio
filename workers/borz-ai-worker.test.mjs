@@ -24,11 +24,18 @@ const env = (extra = {}) => ({
   BORZ_ADMIN_TOKEN: "test-admin-token-not-real",
   ...extra
 });
-const request = (body, extra = {}) => new Request(URL, {
-  method: extra.method || "POST",
-  headers: { Origin: ORIGIN, "Content-Type": "application/json", ...(extra.headers || {}) },
-  body: ["GET", "HEAD"].includes(extra.method || "POST") ? undefined : (extra.rawBody ?? JSON.stringify(body ?? {}))
-});
+const request = (body, extra = {}) => {
+  const method = extra.method || "POST";
+  const init = {
+    method,
+    headers: { Origin: ORIGIN, "Content-Type": "application/json", ...(extra.headers || {}) }
+  };
+  // Do not include a body property at all for GET/HEAD: Node's Request rejects it.
+  if (!["GET", "HEAD"].includes(method)) {
+    init.body = extra.rawBody ?? JSON.stringify(body ?? {});
+  }
+  return new Request(URL, init);
+};
 
 test("OPTIONS preflight", async () => {
   const r = await worker.fetch(new Request(URL, { method: "OPTIONS", headers: { Origin: ORIGIN } }), {});
